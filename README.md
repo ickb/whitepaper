@@ -43,28 +43,15 @@ It also lifts the main cost of the Nervos DAO: holders keep their CKB liquid whi
 
 ## Enter iCKB
 
-The **inflation-protected CKB** (iCKB) is a Nervos L1 [xUDT token](https://github.com/nervosnetwork/rfcs/blob/master/rfcs/0052-extensible-udt/0052-extensible-udt.md) that protects holders from [Nervos secondary issuance inflation](https://www.nervos.org/knowledge-base/understanding_nervos_ckb_issuance_model#secondary_issuance) as the Nervos DAO does, while staying liquid.
+iCKB stands for **inflation-protected CKB**. Part of the CKB issued every year, the [secondary issuance](https://www.nervos.org/knowledge-base/understanding_nervos_ckb_issuance_model#secondary_issuance), dilutes every holder. Nervos DAO compensation offsets it for depositors. iCKB gives its holders the same protection in a Nervos L1 [xUDT token](https://github.com/nervosnetwork/rfcs/blob/master/rfcs/0052-extensible-udt/0052-extensible-udt.md) they can spend at any time.
 
-iCKB tokenizes Nervos DAO deposits: the protocol owns all the CKB deposits and keeps them in one pool. So deposits and withdrawals are shared: anyone can withdraw from any pool deposit, not only their own.
+The protocol owns all the deposits and keeps them in one pool, so anyone can withdraw from any pool deposit, not only their own. A [water mill](https://tenor.com/view/water-wheel-mill-gif-19806697) works the same way, with many buckets at different positions of the wheel. Each pool deposit is a bucket at one of three stages:
 
-This protocol aims to solve two problems with Nervos DAO:
+- **Entering:** users deposit CKB and receive iCKB.
+- **Earning:** deposits accrue compensation in the Nervos DAO.
+- **Leaving:** a user who wants CKB for iCKB requests a withdrawal from any deposit. The deposits whose 180-epoch cycle ends soonest return CKB soonest.
 
-- CKB locked in the Nervos DAO stays liquid, because iCKB works as a normal currency.
-- iCKB can be converted back to CKB without waiting for the deposit of the user: a withdrawal can use any pool deposit, so the soonest-maturing ones return CKB soonest. A limit order can cover any remainder, as [Exit Under Low Liquidity](#exit-under-low-liquidity) shows.
-
-As a [water mill](https://tenor.com/view/water-wheel-mill-gif-19806697) has many distinct buckets, each at different wheel positions, in which the water is:
-
-- Collected
-- Maintained
-- Released
-
-In the same way, the protocol can have many distinct deposits, each of them constantly moving at different stages of maturity:
-
-- **Collected:** users deposit CKB and receive iCKB.
-- **Maintained:** deposits accrue compensation in the Nervos DAO.
-- **Released:** a user who wants CKB for iCKB can request withdrawal from any deposit. The deposits whose 180-epoch cycle ends soonest return CKB soonest.
-
-The design keeps iCKB as simple, robust and neutral as possible. The protocol lives completely on Nervos Layer 1. It wraps Nervos DAO transactions: a protocol receipt first tracks a deposit. Later the receipt is converted into its equivalent amount of iCKB.
+The protocol lives completely on Nervos L1. It wraps Nervos DAO transactions: a protocol receipt first tracks a deposit, then the receipt is converted into its equivalent amount of iCKB.
 
 <a id="diving-into-the-protocol"></a>
 
