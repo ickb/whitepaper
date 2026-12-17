@@ -25,21 +25,15 @@ Nobody can change the programs that run iCKB, [not even their author](#non-upgra
 
 For a spoken introduction, Jordan Mack explains iCKB in less than 7 minutes on [Hashing it Out](https://www.youtube.com/watch?v=CcFFuenup38&t=781s).
 
-The rest of this page is the protocol specification: the [problem](#problem), the [solution](#enter-ickb), the [protocol](#ickbckb-exchange-rate-idea), its [limit orders](#limit-order-script), the [audit](#audit) and the [deployment](#non-upgradable-deployment).
+The rest of this page is the protocol specification, starting from the [problem](#problem).
 
 ## Problem
 
-The Nervos DAO is a core smart contract of Nervos Layer 1 (L1). A CKB holder can lock their CKB in the Nervos DAO in exchange for a receipt of that specific deposit. Every 180 epochs (about 30 days) the depositor can exchange the receipt to unlock the deposit plus accrued compensation. Until then, the CKB is locked and illiquid.
+The Nervos DAO is a core program of Nervos Layer 1 (L1). A CKB holder locks CKB in a deposit that earns compensation. A deposit can only be unlocked at the end of a cycle of 180 epochs (about 30 days). Until then, that CKB cannot be spent or moved.
 
 ## Untapped Potential
 
-A liquid form of Nervos DAO deposits opens uses that locked CKB cannot serve:
-
-- CKB-based [Initial Stake Pool Offerings](https://web.archive.org/web/20241007164238/https://www.meld.com/ispo) (ISPO), where users back early stage projects without giving up their deposits.
-- Community voting with funds locked in the Nervos DAO.
-- A value-accruing asset for L1, L2 and bridge applications, so their users keep earning Nervos DAO compensation on top of what those applications pay.
-
-It also lifts the main cost of the Nervos DAO: holders keep their CKB liquid while it stays protected from secondary issuance.
+A liquid form of Nervos DAO deposits opens uses that locked CKB cannot serve. L1, L2 and bridge applications can hold or accept it, so their users keep earning Nervos DAO compensation on top of what those applications pay. It also lifts the main cost of the Nervos DAO: holders can spend their CKB while it keeps earning compensation.
 
 ## Enter iCKB
 
@@ -51,27 +45,13 @@ The protocol owns all the deposits and keeps them in one pool, so anyone can wit
 - **Earning:** deposits accrue compensation in the Nervos DAO.
 - **Leaving:** a user who wants CKB for iCKB requests a withdrawal from any deposit. The deposits whose 180-epoch cycle ends soonest return CKB soonest.
 
-The protocol lives completely on Nervos L1. It wraps Nervos DAO transactions: a protocol receipt first tracks a deposit, then the receipt is converted into its equivalent amount of iCKB.
-
 <a id="diving-into-the-protocol"></a>
 
 ## iCKB/CKB Exchange Rate Idea
 
-The iCKB mechanism for wrapping compensation is similar to the [cTokens of Compound](https://docs.compound.xyz/v2/ctokens/). The CKB to iCKB exchange rate is determined by the Nervos DAO accumulated rate recorded in each block header. At the genesis block `1 CKB` is equal to `1 iCKB`. As time passes `1 CKB` is slowly worth less than `1 iCKB` at a rate that matches the issuance from the Nervos DAO. This is because iCKB is gaining value. An easier way to understand this is to think of:
+The iCKB/CKB exchange rate follows the Nervos DAO accumulated rate recorded in each block header. At the genesis block `1 iCKB` equals `1 CKB`. Since then `1 iCKB` is worth slowly more CKB, at the pace of [Nervos DAO compensation](https://explorer.nervos.org/charts/nominal-apc). Think of CKB as inflationary and iCKB as non-inflationary. [Compound tokens](https://docs.compound.xyz/v2/ctokens/) grow in value the same way.
 
-- CKB as inflationary
-- iCKB as non-inflationary
-
-Jordan Mack commented on this method:
-> That's a clever approach. Thinking of it as iCKB being the base and CKB being what is moving makes it much easier to understand.
-
-The inflation rate of CKB is well defined by the [Nervos DAO compensation rate](https://explorer.nervos.org/charts/nominal-apc) and only depends on:
-
-- [The block concept in L1](https://docs.nervos.org/docs/basics/glossary/#block)
-- [The epoch concept in L1](https://docs.nervos.org/docs/basics/glossary/#epoch)
-- [The formula itself](https://github.com/nervosnetwork/rfcs/blob/master/rfcs/0023-dao-deposit-withdraw/0023-dao-deposit-withdraw.md#calculation)
-
-So the iCKB/CKB exchange rate is always precise, as determined by the formula and the accumulated rate in the block header. This rate is the protocol redemption rate: market prices of iCKB can differ. The only risk to this deterministic peg would be a flaw in the scripts it relies on: iCKB Logic, xUDT or the Nervos DAO script with its node-level rules. [Audits](#audit) reduce this risk.
+So the iCKB/CKB exchange rate is exact at every block. It is the rate at which the protocol itself converts: the price on a market or in a limit order can differ. The only risk to it would be a flaw in the scripts it relies on: iCKB Logic, xUDT or the Nervos DAO script with its node-level rules. [Audits](#audit) reduce this risk.
 
 ## Standard Deposit
 
