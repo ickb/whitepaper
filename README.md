@@ -8,6 +8,7 @@ iCKB is CKB deposited in the Nervos DAO, as a token you can hold, send and trade
 - **CKB to iCKB:** your CKB joins the pool and you get iCKB for it.
 - **iCKB to CKB:** you don't wait for a deposit of your own. You take the CKB of a pool deposit that is ending its cycle, or you trade with someone who holds CKB, using a [limit order](#limit-order-script).
 - **Compensation in the rate:** your amount of iCKB stays the same, while each iCKB is worth a little more CKB every day.
+- **Time and fees:** the app shows how long a conversion takes and what it costs before you request.
 
 ```mermaid
 %%{init: {"themeVariables": {"xyChart": {"plotColorPalette": "#3b82f6"}}}}%%
