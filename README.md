@@ -102,16 +102,11 @@ Conversely, with block `m` as the deposit block and block `0` as the withdrawal 
 
 - `100,000 CKB * 10 ^ 16 / AR_m` (excluding `82 CKB` of occupied cell capacity)
 
-This shows that the iCKB/CKB exchange rate only depends on a few constants and the accumulated rate in the block header of the deposit. The `82 CKB` of occupied capacity is never converted to iCKB: whoever withdraws the deposit receives it on top of the exchange rate.
+The `82 CKB` of occupied capacity is never converted to iCKB: whoever withdraws the deposit receives it on top of the exchange rate.
 
 ## Deposit
 
-In Nervos DAO, a deposit is a single transaction in which a CKB holder locks their CKB in exchange for a Nervos DAO receipt of that **specific deposit**.
-
-In iCKB, a deposit is the process in which a CKB holder locks their CKB in exchange for iCKB tokens.
-
-This process can't happen in a single transaction due to a Nervos L1 technical choice: as seen from the [previous section](#ickbckb-exchange-rate-calculation), to mint the iCKB equivalent for a deposit the protocol needs to access the current [`accumulated rate`](https://github.com/nervosnetwork/rfcs/blob/master/rfcs/0023-dao-deposit-withdraw/0023-dao-deposit-withdraw.md#calculation), which is in the block header of the deposit. That said, Nervos L1 is [off-chain deterministic](https://web.archive.org/web/20210125144747/https://justjjy.com/Offchain-determinism), so [the current block header cannot be accessed while validating a transaction](https://github.com/nervosnetwork/ckb/blob/f93b498379173353b5804818b33227cc302ffd6a/script/src/syscalls/load_header.rs#L72).
-
+An iCKB deposit takes two transactions. Minting the iCKB for a deposit needs the [`accumulated rate`](https://github.com/nervosnetwork/rfcs/blob/master/rfcs/0023-dao-deposit-withdraw/0023-dao-deposit-withdraw.md#calculation) in the block header of that deposit. Nervos L1 is [off-chain deterministic](https://web.archive.org/web/20210125144747/https://justjjy.com/Offchain-determinism), so [the current block header cannot be accessed while validating a transaction](https://github.com/nervosnetwork/ckb/blob/f93b498379173353b5804818b33227cc302ffd6a/script/src/syscalls/load_header.rs#L72).
 So the protocol splits a deposit into two phases:
 
 1. In the first phase, the CKB holder locks their CKB in exchange for a protocol receipt of the **specific amount deposited**.
@@ -119,25 +114,13 @@ So the protocol splits a deposit into two phases:
 
 ## Deposit Phase 1
 
-In this first phase the protocol:
+This phase cannot read the header, so it cannot require the standard size. Instead the protocol makes other sizes cost more:
 
-- Transforms input CKB into Nervos DAO deposit cells locked by the iCKB Logic Script, in short a deposit.
-- Awards the user a protocol receipt for the deposits, effectively wrapping them.
+- **Bigger deposits:** the user receives only 90% of the iCKB amount exceeding a standard deposit. The other 10% goes as a discount to whoever withdraws from the oversized deposit. The unoccupied capacity of a deposit is capped at `1,000,000 CKB`. This prevents [a form of DoS](#standard-deposit) and leaves the standard deposit room to grow in CKB for well over a hundred years.
+- **Smaller deposits:** the `82 CKB` of occupied capacity is never converted, so it weighs more on a smaller deposit. The unoccupied capacity of a deposit is at least `1,000 CKB`, which keeps that loss under 10%.
 
-Since this phase cannot access the header, it cannot strictly require an iCKB-equivalent size for deposits. Still, to keep deposits interchangeable and to prevent a form of DoS, the protocol incentivizes [standard deposits](#standard-deposit).
-
-In particular, deposits bigger than the standard deposit size are actively disincentivized: the user will receive only 90% of the iCKB amount exceeding a standard deposit. The remaining 10% is offered as a discount to whoever is willing to withdraw from the oversized deposits. Additionally, the maximum unoccupied capacity per single deposit is fixed at `1,000,000 CKB`. This upper bound prevents [a certain form of DoS](#standard-deposit), while still leaving enough slack for the standard deposit CKB size to grow for well over a hundred years.
-
-On the other side, deposits smaller than the standard deposit size are intrinsically disincentivized by L1 dynamics. As deposits get smaller they incur a bigger penalty in the form of unaccounted occupied capacity. Additionally, the minimum unoccupied capacity per single deposit is fixed at `1,000 CKB`. This lower bound prevents users from making deposits too detrimental to themselves.
-
-Taking these incentives into consideration, at least 90% of the deposit amount is always converted. The best strategy for a depositor is to split their CKB into standard deposits.
-
+So the best strategy for a depositor is to split their CKB into standard deposits.
 Since having a separate receipt per deposit cell would be capital inefficient, the protocol allows multiple deposits to be accounted for with a single receipt. A receipt accounts for a group of same-size deposits: it holds the unoccupied capacity of one deposit and the number of deposits. The outputs of a transaction can hold many receipt cells, even more than one for the same deposit size.
-
-In the data of a receipt cell:
-
-- The first `4 bytes` store how many deposits with this unoccupied capacity the receipt tracks in the transaction outputs.
-- The next `8 bytes` store the unoccupied capacity of one deposit, its capacity minus its occupied capacity: the actual `deposit_amount`. Several receipts may track different groups of deposits with the same unoccupied capacity.
 
 Summing up, in the first deposit phase, these rules must be followed:
 
@@ -194,11 +177,7 @@ Outputs:
 
 ## Deposit Phase 2
 
-A receipt accrues compensation and can be used to withdraw, but it is neither liquid nor transferable.
-
-The second phase of the deposit transforms a receipt into its equivalent amount of iCKB tokens, which in turn is both liquid and transferable. This conversion is now possible because the deposit block header is available.
-
-As seen in [iCKB/CKB Exchange Rate Calculation](#ickbckb-exchange-rate-calculation), for each receipt the equivalent amount of iCKB is well defined. The only difference is the incentive mechanism: oversized receipts are subject to a 10% fee on the amount exceeding a standard deposit.
+A receipt accrues compensation and can be used to withdraw, but it cannot be transferred. Once the block header of the deposit is available, the second phase converts the receipt into iCKB at the [exchange rate](#ickbckb-exchange-rate-calculation) of that block. Oversized receipts pay the 10% on the amount exceeding a standard deposit.
 
 In the second deposit phase, these rules must be followed:
 
