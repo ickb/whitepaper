@@ -19,7 +19,7 @@ xychart-beta
     line [1.0000, 1.0114, 1.0224, 1.0330, 1.0433, 1.0533, 1.0630, 1.0724, 1.0816, 1.0906, 1.0993, 1.1078, 1.1161, 1.1243, 1.1322, 1.1400, 1.1478, 1.1554, 1.1630, 1.1705, 1.1780, 1.1853, 1.1926, 1.1999, 1.2070, 1.2141, 1.2211, 1.2281, 1.2350, 1.2419, 1.2487, 1.2555, 1.2623, 1.2691, 1.2758, 1.2825]
 ```
 
-Data from `ickb.worthCurve("mainnet")` in `@ickb/sdk` 9003.0.0, run on 2026-12-17 and extended to the start of 2030. Up to that day it stays within 0.04% of the rate in block headers (block 21,285,638). Later points are a projection.
+<!-- Chart data: `ickb.worthCurve("mainnet")` in `@ickb/sdk` 9003.0.0, run on 2026-12-17 and extended to the start of 2030. Up to that day it stays within 0.04% of the rate in block headers (block 21,285,638). -->
 
 The rules are programs on Nervos L1 that [nobody can change](#non-upgradable-deployment), not even their author. They have been [audited](#audit).
 
