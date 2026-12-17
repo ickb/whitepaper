@@ -272,7 +272,7 @@ One transaction can mix deposits, receipt conversions and withdrawals.
 
 ## Ancillary Scripts
 
-The iCKB protocol would be difficult to use without additional scripts. The following L1 scripts address the needs of iCKB users.
+Two more L1 scripts make the protocol practical: [Owned Owner](#owned-owner-script) and [Limit Order](#limit-order-script).
 
 These scripts assume user locks that sign the whole transaction. Locks that delegate signatures, such as `OTX`-style locks, would need extra care. For example, assume that:
 
@@ -291,7 +291,6 @@ So these scripts use a similar but safer pattern:
 - A single transaction mints both a controlled cell and a controller cell.
 - In a transaction, there may be multiple controlled cells and controller cells.
 - At minting time, one of the cells references the other using the signed relative index distance between them.
-- The controlled cell satisfies specific user needs.
 - The controlled cell uses the new script as lock.
 - The controlled cell may have an updating method using the new script logic.
 - The controller cell has ownership of the controlled cell.
@@ -405,8 +404,7 @@ Interacting directly with the iCKB protocol has some limitations:
 
 - In transactions containing Nervos DAO script, no more than 64 output cells are allowed under the [currently deployed Nervos DAO script](https://github.com/nervosnetwork/ckb-system-scripts/blob/814eb82c44f560dbdad2be97eb85464062920237/c/dao.c#L565-L591).
 - iCKB Logic discourages deposits bigger or smaller than the standard deposit size.
-- There may be a mismatch between the amount the user wants to withdraw and the deposits available in the iCKB pool.
-- The Nervos DAO does not allow partial withdrawals from a deposit.
+- A Nervos DAO deposit cannot be withdrawn in part, so the amount a user wants may not match the deposits available in the pool.
 - There is no easy way to merge multiple user intentions within a single deposit or withdrawal.
 
 The Limit Order Script abstracts over these limitations. It implements limit orders that anyone can match partially or completely, similar to an ACP lock. It aims to be compatible with all types that follow the sUDT convention:
@@ -416,11 +414,7 @@ The Limit Order Script abstracts over these limitations. It implements limit ord
 
 Today these are sUDT and xUDT without extension data. A UDT that stores data in the witness should not be used with the Limit Order Script. A transaction may hold multiple order cells. The lifecycle of this script has three kinds of transactions: Mint, Match and Melt.
 
-One transaction can mix actions from different Limit Order phases, for example:
-
-1. Mint many new Limit Orders.
-2. Match many existing Limit Orders.
-3. Melt many old Limit Orders.
+One transaction can mint, match and melt many limit orders.
 
 **Order data molecule encoding:**
 
@@ -624,7 +618,7 @@ This path is a last resort: the user must provide the CKB for the new deposit up
 
 ## Unsigned Lock Witnesses Malleability
 
-All the scripts presented in this whitepaper (iCKB Logic Script, Owned Owner Script and Limit Order Script) follow a novel pattern: a script is the lock of one cell and the type of another. The pattern allows great flexibility, but it has an implicit weakness. The cell that uses the script as lock does not rely on signature-based verification. So an attacker can change the witnesses in the same group (lock, input type and output type) after the user signs. [Credits to @XuJiandong for the discovery](https://github.com/ickb/whitepaper/issues/22).
+All the scripts of this whitepaper (iCKB Logic, Owned Owner and Limit Order) are the lock of one cell and the type of another. The cell that uses the script as lock does not rely on signature-based verification. So an attacker can change the witnesses in the same group (lock, input type and output type) after the user signs. [Credits to @XuJiandong for the discovery](https://github.com/ickb/whitepaper/issues/22).
 
 **Rule of thumb:** if a script in a transaction needs to store data in the witness and this data can be tampered with without making the transaction invalid, then this transaction must not use the scripts of this whitepaper.
 
@@ -638,15 +632,7 @@ The most practical solution is to fetch the original Mint transaction of the Lim
 
 ### Directional LO Heuristic
 
-Directional LOs do not increase in value. Usually they stay constant throughout their life cycle. They only increase in value when whoever matches them makes a mistake. Normally, once certain progress is reached (for example, the LO has been 50% matched), it is not reversible.
-
-**Qualifications for Directional LO:**
-
-- LO has the same parameters as Mint LO
-- LO has at least the same value as Mint LO
-- LO has at least the same progress as Mint LO
-
-**Heuristic:** if there are multiple LOs with the same Master cell, choose the LO with the **best progress**.
+A Directional LO keeps its value for its whole life cycle and gains some only when whoever matches it makes a mistake. Its progress is not reversible. So if there are multiple LOs with the same Master cell, choose the LO with the **best progress**: [Implementation](#implementation) gives the exact checks.
 
 **Counterintuitive property:** a 100% matched LO (with value equal to Mint) is preferred over a 0% matched LO (with possibly greater value, but very likely forged by an attacker).
 
@@ -674,7 +660,7 @@ The SDK of the iCKB stack (`@ickb/sdk`) applies the Directional LO Heuristic whe
    - UDT -> CKB: `progress = ckb_unoccupied * udt_to_ckb.ckb_multiplier`
 4. Choose the candidate with the best progress. Among equals, prefer the greater normalized value, then a newly minted LO over a non-mint LO. If candidates still tie, skip the group: never choose by indexer order.
 
-The stack currently neither places nor handles Dual-Sided LOs: it does not match, estimate, display or melt them.
+The stack neither places nor handles Dual-Sided LOs.
 
 This is still a client-side heuristic for immutable deployed behavior, not an on-chain proof that forged higher-progress descendants cannot exist. Consumers should use the resolved order groups from `@ickb/sdk` instead of pairing order and master cells by hand.
 
