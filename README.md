@@ -672,9 +672,9 @@ A later [security review](https://github.com/ickb/contracts/blob/master/ICKB-Aud
 
 ## Non-Upgradable Deployment
 
-iCKB has been built in the open as a public good from the start, so its scripts are deployed in a non-upgradable way. Concretely, the deployed script references below use `hash_type = data1`: the scripts load code from `cell_deps` by exact cell data hash, so validation is pinned to the deployed binary bytes. By contrast, `hash_type = type` loads code by type-script hash, so the referenced code cell can be replaced by another cell with the same type script and different contents, with the replacement policy then governed by the lock script of that code cell. This `data1` reference mode is what makes the live deployment non-upgradable.
+Nobody can change the deployed iCKB scripts, not even their author. The script references below use `hash_type = data1`: they load code from `cell_deps` by exact cell data hash, so validation is pinned to the deployed binary bytes. By contrast, `hash_type = type` loads code by type-script hash, so whoever controls the code cell can put different code under the same reference.
 
-As a separate deployment detail, the published binary cells themselves are locked with a `secp256k1_blake160` zero lock, an unspendable lock. This does not make the live script references upgradable, because under `data1` the protocol points to the deployed bytes directly. It only means no trusted operator key stays embedded as an owner of the binary cells.
+The binary cells are locked with a `secp256k1_blake160` zero lock, which nobody can spend, so no operator key owns them.
 
 Additionally, the protocol uses the following dependency group:
 
@@ -735,15 +735,11 @@ The [code cells](https://testnet.explorer.nervos.org/transaction/0x9ac989b335576
 
 ## Useful Resources
 
-- [iCKB DApp](https://ickb.org)
-- [Hashing it Out introduction to iCKB](https://www.youtube.com/watch?v=CcFFuenup38&t=781s)
 - [iCKB Thread on Telegram](https://t.me/NervosNation/307406)
 - [\[AMA\] Everything iCKB on Nervos Talk](https://talk.nervos.org/t/ama-everything-ickb/7871)
 - [Thread for iCKB development on Discord](https://discord.com/channels/657799690070523914/980237827122032730)
 - [iCKB AMA on Reddit](https://old.reddit.com/r/NervosNetwork/comments/1erw6v8/ickb_ama/)
 - [iCKB journey into CoBuild on Nervos Talk](https://talk.nervos.org/t/ickb-journey-into-cobuild/7918)
-- [iCKB Scripts code](https://github.com/ickb/contracts/tree/master/scripts)
-- [Scalebit Audit](https://scalebit.xyz/reports/20240911-ICKB-Final-Audit-Report.pdf)
 - [Initial proposal on Nervos Talk](https://talk.nervos.org/t/looking-for-feedback-ickb-a-tokenization-of-nervosdao-deposits/6772)
 
 ## License
