@@ -286,7 +286,7 @@ An attacker could do the following:
 - These second cells unlock through delegated signature validation.
 - The attacker gains control of this second group of cells.
 
-So these scripts use a similar but safer pattern:
+So these scripts also let one cell control another, but they fix the pair when it is minted:
 
 - A single transaction mints both a controlled cell and a controller cell.
 - In a transaction, there may be multiple controlled cells and controller cells.
