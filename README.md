@@ -1,12 +1,19 @@
 # ![iCKB](./logo.png)
 
-## Listenable Introduction
+## How iCKB works
 
-If you would like to listen to an introduction of the project before diving in, Jordan Mack explains iCKB in less than 7 minutes during an episode of [Hashing it Out](https://www.youtube.com/watch?v=CcFFuenup38&t=781s).
+iCKB is CKB deposited in the Nervos DAO, as a token you can hold, send and trade. It keeps earning Nervos DAO compensation the whole time.
 
-## DApp
+- **A shared pool:** a Nervos DAO deposit of your own can only leave at the end of a cycle of about 30 days. iCKB puts all deposits into one pool, where they end their cycles on different days.
+- **CKB to iCKB:** your CKB joins the pool and you get iCKB for it.
+- **iCKB to CKB:** you don't wait for a deposit of your own. You take the CKB of a pool deposit that is ending its cycle, or you trade with someone who holds CKB, using a [limit order](#limit-order-script).
+- **Compensation in the rate:** your amount of iCKB stays the same, while each iCKB is worth a little more CKB every day.
 
-If you would like to try out the DApp to get an idea on how it works, [iCKB DApp is live on both mainnet and testnet](https://ickb.org).
+The rules are programs on Nervos L1 that [nobody can change](#non-upgradable-deployment), not even their author. They have been [audited](#audit).
+
+For a spoken introduction, Jordan Mack explains iCKB in less than 7 minutes on [Hashing it Out](https://www.youtube.com/watch?v=CcFFuenup38&t=781s). To convert, use [NervDAO](https://nervdao.com/#ickb) or the [iCKB DApp](https://ickb.org).
+
+The rest of this page is the protocol specification: the [problem](#problem), the [solution](#solution), the [protocol](#diving-into-the-protocol), its [limit orders](#limit-order-script), the [audit](#audit) and the [deployment](#non-upgradable-deployment).
 
 ## Problem
 
