@@ -33,12 +33,12 @@ It also lifts the main cost of the Nervos DAO: holders keep their CKB liquid whi
 
 The **inflation-protected CKB** (iCKB) is a Nervos L1 [xUDT token](https://github.com/nervosnetwork/rfcs/blob/master/rfcs/0052-extensible-udt/0052-extensible-udt.md) that protects holders from [Nervos secondary issuance inflation](https://www.nervos.org/knowledge-base/understanding_nervos_ckb_issuance_model#secondary_issuance) as the Nervos DAO does, while staying liquid.
 
-iCKB tokenizes Nervos DAO deposits, but the protocol owns all the CKB deposits and keeps them in one pool. So deposits and withdrawals are shared: anyone can exit with any mature deposit, not only their own.
+iCKB tokenizes Nervos DAO deposits, but the protocol owns all the CKB deposits and keeps them in one pool. So deposits and withdrawals are shared: anyone can withdraw from any pool deposit, not only their own.
 
 This protocol aims to solve two problems with Nervos DAO:
 
 - CKB locked in the Nervos DAO stays liquid, because iCKB works as a normal currency.
-- iCKB can be converted back to CKB at any time, using the pool's soonest-maturing deposits instead of waiting for the user's own deposit to mature.
+- iCKB can be converted back to CKB without waiting for the deposit of the user: a withdrawal can use any pool deposit, so the soonest-maturing ones return CKB soonest. A limit order covers any remainder, as [Exit Under Low Liquidity](#exit-under-low-liquidity) shows.
 
 As a [water mill](https://tenor.com/view/water-wheel-mill-gif-19806697) has many distinct buckets, each at different wheel positions, in which the water is:
 
@@ -50,7 +50,7 @@ In the same way, the protocol can have many distinct deposits, each of them cons
 
 - **Collected:** users deposit CKB and receive iCKB.
 - **Maintained:** deposits accrue interest in the Nervos DAO.
-- **Released:** if a user wants to exchange iCKB for CKB, they can use any deposit that is at maturity.
+- **Released:** a user who wants CKB for iCKB can request withdrawal from any deposit. The deposits whose 180-epoch cycle ends soonest return CKB soonest.
 
 The design keeps iCKB as simple, robust and neutral as possible. The protocol lives completely on Nervos Layer 1. It wraps Nervos DAO transactions: a protocol receipt first tracks a deposit. Later the receipt is converted into its equivalent amount of iCKB.
 
@@ -58,7 +58,7 @@ The design keeps iCKB as simple, robust and neutral as possible. The protocol li
 
 ## iCKB/CKB Exchange Rate Idea
 
-The iCKB mechanism for wrapping interest is similar to [Compound's cTokens](https://docs.compound.xyz/v2/ctokens/). The CKB to iCKB exchange rate is determined by block number. At the genesis block `1 CKB` is equal to `1 iCKB`. As time passes `1 CKB` is slowly worth less than `1 iCKB` at a rate that matches the issuance from the Nervos DAO. This is because iCKB is gaining value. An easier way to understand this is to think of:
+The iCKB mechanism for wrapping interest is similar to the [cTokens of Compound](https://docs.compound.xyz/v2/ctokens/). The CKB to iCKB exchange rate is determined by the Nervos DAO accumulated rate recorded in each block header. At the genesis block `1 CKB` is equal to `1 iCKB`. As time passes `1 CKB` is slowly worth less than `1 iCKB` at a rate that matches the issuance from the Nervos DAO. This is because iCKB is gaining value. An easier way to understand this is to think of:
 
 - CKB as inflationary
 - iCKB as non-inflationary
@@ -72,7 +72,7 @@ The inflation rate of CKB is well defined by the [Nervos DAO compensation rate](
 - [The epoch concept in L1](https://docs.nervos.org/docs/basics/glossary/#epoch)
 - [The formula itself](https://github.com/nervosnetwork/rfcs/blob/master/rfcs/0023-dao-deposit-withdraw/0023-dao-deposit-withdraw.md#calculation)
 
-Therefore, the iCKB/CKB exchange rate will always be precise as determined by the formula and the current block. The only risk to this deterministic peg would be a smart contract exploit to the deposit pool or minting contract. These kinds of attack vectors are greatly mitigated by external audits.
+So the iCKB/CKB exchange rate is always precise, as determined by the formula and the accumulated rate in the block header. This rate is the protocol redemption rate: market prices of iCKB can differ. The only risk to this deterministic peg would be a flaw in the scripts it relies on: iCKB Logic, xUDT or the Nervos DAO script with its node-level rules. [Audits](#audit) reduce this risk.
 
 ## Standard Deposit
 
@@ -172,7 +172,7 @@ Summing up, in the first deposit phase, these rules must be followed:
   - `deposit_quantity` keeps track of the quantity of deposits (4 bytes)
   - `deposit_amount` keeps track of the single deposit unoccupied capacity (8 bytes)
 - No more than 64 output cells are allowed under the [currently deployed Nervos DAO script](https://github.com/nervosnetwork/ckb-system-scripts/blob/814eb82c44f560dbdad2be97eb85464062920237/c/dao.c#L565-L591).
-- CellDeps must contain the [iCKB Dep Group](#non-upgradable-deployment), which includes: iCKB Logic Script and Nervos DAO Script.
+- CellDeps must contain the [iCKB Dep Group](#non-upgradable-deployment).
 
 Since output locks are not executed, these rules apply only when iCKB Logic runs in the transaction, for example as the type of a receipt. A deposit created without it gets no receipt and so no iCKB: it is effectively a donation to the pool.
 
@@ -245,7 +245,7 @@ receipt_iCKB_value(deposit_quantity, deposit_amount, AR_m) {
 - The total iCKB value of input tokens and input receipts must be equal to the total iCKB value of output tokens.
 - iCKB xUDT flags are set to `0x80000000` to enable [xUDT owner mode by input type](https://github.com/nervosnetwork/rfcs/blob/master/rfcs/0052-extensible-udt/0052-extensible-udt.md#owner-mode-update). This flag must later on be encoded as a `Uint32` Little Endian, so its final encoding is `0x00000080`.
 - HeaderDeps must include the hash of the header of the on-chain block containing the receipt transaction for each receipt being converted into iCKB xUDT.
-- CellDeps must contain the [iCKB Dep Group](#non-upgradable-deployment), which includes: iCKB Logic Script, Standard xUDT Script and Nervos DAO Script.
+- CellDeps must contain the [iCKB Dep Group](#non-upgradable-deployment).
 
 **Deposit phase 2 example:**
 
@@ -310,7 +310,7 @@ deposit_iCKB_value(capacity, occupied_capacity, AR_m) {
 - The Withdrawal Request lock must have the same serialized size as the consumed deposit lock under the current CKB node-level DAO rule.
 - No more than 64 output cells are allowed under the [currently deployed Nervos DAO script](https://github.com/nervosnetwork/ckb-system-scripts/blob/814eb82c44f560dbdad2be97eb85464062920237/c/dao.c#L565-L591).
 - HeaderDeps must include the hash of the header of the on-chain block containing the deposits for each deposit being used to withdraw and each receipt being directly cashed out.
-- CellDeps must contain the [iCKB Dep Group](#non-upgradable-deployment), which includes: iCKB Logic Script, Standard xUDT Script and Nervos DAO Script.
+- CellDeps must contain the [iCKB Dep Group](#non-upgradable-deployment).
 
 The [Owned Owner Script](#owned-owner-script) section shows an example of withdrawal phase 1.
 
@@ -526,7 +526,9 @@ In Mint transactions, the output contains:
 Validation rules:
 
 - Only the `MintOrderData` variant of `OrderData` is allowed for a newly minted order.
+- `padding` must be all zeros.
 - Minted order output `index` plus `MintOrderData.master_distance` must be equal to its master cell output `index`.
+
 - `ckb_min_match_log` valid values are from 0 to 64, inclusive.
 - Additional cell data is not allowed in order cells.
 
