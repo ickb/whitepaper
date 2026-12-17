@@ -38,7 +38,7 @@ iCKB tokenizes Nervos DAO deposits, but the protocol owns all the CKB deposits a
 This protocol aims to solve two problems with Nervos DAO:
 
 - CKB locked in the Nervos DAO stays liquid, because iCKB works as a normal currency.
-- iCKB can be converted back to CKB without waiting for the deposit of the user: a withdrawal can use any pool deposit, so the soonest-maturing ones return CKB soonest. A limit order covers any remainder, as [Exit Under Low Liquidity](#exit-under-low-liquidity) shows.
+- iCKB can be converted back to CKB without waiting for the deposit of the user: a withdrawal can use any pool deposit, so the soonest-maturing ones return CKB soonest. A limit order can cover any remainder, as [Exit Under Low Liquidity](#exit-under-low-liquidity) shows.
 
 As a [water mill](https://tenor.com/view/water-wheel-mill-gif-19806697) has many distinct buckets, each at different wheel positions, in which the water is:
 
@@ -749,7 +749,7 @@ Additionally, the protocol uses the following dependency group:
 
 ### Mainnet Deployment
 
-The [code cells](https://explorer.nervos.org/transaction/0xd7309191381f5a8a2904b8a79958a9be2752dbba6871fa193dab6aeb29dc8f44) of the three scripts are outputs 0 to 2 of one transaction. Every script below, iCKB xUDT included, is used through the dep group at outpoint `0x621a6f38de3b9f453016780edac3b26bfcbfa3e2ecb47c2da275471a5d3ed165` index `0x0`, with `dep_type` `depGroup`.
+The [code cells](https://explorer.nervos.org/transaction/0xd7309191381f5a8a2904b8a79958a9be2752dbba6871fa193dab6aeb29dc8f44) of the three scripts are outputs 0 to 2 of one transaction. Every script below, iCKB xUDT included, is used through the dep group at `tx_hash` `0x621a6f38de3b9f453016780edac3b26bfcbfa3e2ecb47c2da275471a5d3ed165` index `0x0`, with `dep_type` `depGroup`.
 
 | script | code_hash, hash_type data1 |
 | --- | --- |
@@ -772,7 +772,7 @@ The [code cells](https://explorer.nervos.org/transaction/0xd7309191381f5a8a2904b
 
 ### Testnet Deployment
 
-The [code cells](https://testnet.explorer.nervos.org/transaction/0x9ac989b3355764f76cdce02c69dedb819fdfbcbda49a7db1a2c9facdfdb9a7fe) of the three scripts are outputs 0 to 2 of one transaction. Every script below, iCKB xUDT included, is used through the dep group at outpoint `0xf7ece4fb33d8378344cab11fcd6a4c6f382fd4207ac921cf5821f30712dcd311` index `0x0`, with `dep_type` `depGroup`.
+The [code cells](https://testnet.explorer.nervos.org/transaction/0x9ac989b3355764f76cdce02c69dedb819fdfbcbda49a7db1a2c9facdfdb9a7fe) of the three scripts are outputs 0 to 2 of one transaction. Every script below, iCKB xUDT included, is used through the dep group at `tx_hash` `0xf7ece4fb33d8378344cab11fcd6a4c6f382fd4207ac921cf5821f30712dcd311` index `0x0`, with `dep_type` `depGroup`.
 
 | script | code_hash, hash_type data1 |
 | --- | --- |
