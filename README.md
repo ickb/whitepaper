@@ -6,7 +6,7 @@ iCKB is CKB deposited in the Nervos DAO, as a token you can hold, send and trade
 
 - **A shared pool:** a Nervos DAO deposit of your own can only leave at the end of a cycle of about 30 days. iCKB puts all deposits into one pool, where they end their cycles on different days.
 - **CKB to iCKB:** each iCKB is worth more than 1 CKB, so you get fewer iCKB than the CKB you convert. They are worth the same, minus the fee.
-- **iCKB to CKB:** you don't wait for a deposit of your own. You take the CKB of a pool deposit that is ending its cycle, or you trade with someone who holds CKB, using a [limit order](#limit-order-script).
+- **iCKB to CKB:** you don't wait for a deposit of your own. You take the CKB of a pool deposit that is ending its cycle, or you trade with someone who holds CKB.
 - **Compensation in the rate:** your amount of iCKB stays the same, while each iCKB is worth a little more CKB every day.
 - **Time and fee:** [NervDAO](https://nervdao.com/#ickb) and the [iCKB DApp](https://ickb.org) show how long a conversion takes and its fee before you request it.
 
