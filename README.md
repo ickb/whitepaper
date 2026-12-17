@@ -23,13 +23,13 @@ The Nervos DAO is possibly the most important smart-contract of Nervos Layer 1 (
 
 ### Untapped Potential
 
-There exists untapped potential in the Nervos ecosystem for a protocol that can liquify Nervos DAO accrued interest and bridge it from L1 to L2. This protocol could enable CKB-based [Initial Stake Pool Offerings](https://web.archive.org/web/20241007164238/https://www.meld.com/ispo) (ISPO), where users can lock CKB to support new early stage projects without losing their original CKB deposit.
+A liquid form of Nervos DAO deposits opens uses that locked CKB cannot serve:
 
-The protocol could also be used to enable a community voting mechanism with funds locked in the Nervos DAO, as well as a multitude more L1, L2, and bridge applications!
+- CKB-based [Initial Stake Pool Offerings](https://web.archive.org/web/20241007164238/https://www.meld.com/ispo) (ISPO), where users back early stage projects without giving up their deposits.
+- Community voting with funds locked in the Nervos DAO.
+- A value-accruing asset for L1, L2 and bridge applications, so their users keep earning Nervos DAO compensation on top of what those applications pay.
 
-### dCKB (Unmaintained)
-
-In the past there has been an effort to tackle this challenge by [NexisDAO with dCKB](https://web.archive.org/web/20240419163049/https://docs.nexisdao.com/nexisdao/mint-dckb). Their approach is to tokenize the holder receipt, which in turn becomes tradeable, so the holder remains liquid. The issue with their approach is that only the original owner can unlock the deposit. Judging by their [GitHub repository's issues](https://github.com/NexisDao/NexisDao-core/issues), dCKB does not appear to be actively maintained.
+It also lifts the main cost of the Nervos DAO: holders keep their CKB liquid while it stays protected from secondary issuance.
 
 ## Solution
 
@@ -37,7 +37,7 @@ In the past there has been an effort to tackle this challenge by [NexisDAO with 
 
 The **inflation-protected CKB** (iCKB) is a Nervos L1 [xUDT token](https://github.com/nervosnetwork/rfcs/blob/master/rfcs/0052-extensible-udt/0052-extensible-udt.md) responsible for protecting users against [Nervos secondary issuance inflation](https://www.nervos.org/knowledge-base/understanding_nervos_ckb_issuance_model#secondary_issuance) like Nervos DAO, while at the same time being a liquid asset. In this whitepaper, the **inflation-protected CKB** will be referred to as iCKB.
 
-As with dCKB, iCKB's approach is to tokenize Nervos DAO receipts, but with a twist: the protocol owns all the CKB deposits and maintains a pool of them. This means that all the deposits and withdrawals are shared, so anyone can use anyone else's deposit to exit once it's mature.
+iCKB tokenizes Nervos DAO deposits, but the protocol owns all the CKB deposits and keeps them in one pool. So deposits and withdrawals are shared: anyone can exit with any mature deposit, not only their own.
 
 This protocol aims to solve two problems with Nervos DAO:
 
@@ -57,11 +57,6 @@ In the same way, the protocol can have many distinct deposits, each of them cons
 - **Collected**: Users deposit CKB and receive iCKB.
 - **Maintained**: Deposits accrue interest in the Nervos DAO.
 - **Released**: If a user wants to exchange iCKB for CKB, they can use any deposit that is at maturity.
-
-### Feedback
-
-Jordan Mack's comments on Nervos L1 & iCKB:
-> In a more abstract sense, this doesn't violate any of intentions of the platform. The CKB that is staked is still out of circulation. iCKB does not grant the holder the ability to store data on the blockchain. In the most pure sense, iCKB is enabling the functionality that dCKB was trying to achieve. It better solves the problem because anyone can unlock the original CKB from the Nervos DAO using iCKB instead of requiring the original owner to unlock it as with dCKB.
 
 ## Diving Into The Protocol
 
@@ -386,7 +381,7 @@ One transaction can include many actions from different iCKB phases. For example
 
 The iCKB protocol would be difficult to use without additional scripts. This section describes the L1 scripts that have been developed to address iCKB user needs.
 
-These scripts assume user locks that sign the whole transaction. Delegated-signature and `OTX`-style locks, which exist today only as specs and demo code, would need extra care. For example, let's assume that:
+These scripts assume user locks that sign the whole transaction. Locks that delegate signatures, such as `OTX`-style locks, would need extra care. For example, let's assume that:
 
 - The user lock is OTX-signature-based.
 - The user unlocks some cells with a signature in the first OTX transaction.
@@ -911,23 +906,6 @@ Additionally, the protocol uses the following dependency group:
 | tx_hash | 0xf7ece4fb33d8378344cab11fcd6a4c6f382fd4207ac921cf5821f30712dcd311 |
 | index | 0x0 |
 | dep_type | depGroup |
-
-## Future
-
-At the inception of iCKB, the following were the intended possible use cases:
-
-- CKB-based Initial Stake Pool Offerings.
-- The official Nervos DAO community voting mechanism.
-- iCKB as a value-accruing asset for Nervos L2 and bridge applications.
-- A multitude more L1, L2, and bridge applications!
-
-A few things have changed since inception. These are the updated use cases:
-
-- ISPO is a well-thought-out model, but Nervos currently already has a Community Fund, so the need has been addressed. Developing an ISPO now may provide different paths & rules for accessing funding.
-- iCKB can remain useful in Nervos L2 and bridge contexts because it keeps its value and continues accruing Nervos DAO interest while staying liquid.
-- In the short term the most impactful iCKB result will be that more users will feel comfortable staking into Nervos DAO by using iCKB. More CKB will be locked into Nervos DAO, which is an achievement in itself.
-- In the medium term more decentralized finance protocols will integrate iCKB. So users will be able to receive the interest paid out by both these protocols and Nervos DAO.
-- In the long term, more UTXO chains will be integrated with Nervos thanks to [RGB++, and iCKB is ideally positioned to take advantage of this](https://github.com/utxostack/RGBPlusPlus-design/blob/main/docs/light-paper-en.md#coins). Users from other chains will be able to receive the interest paid out by Nervos DAO while remaining liquid. Protocols from other chains will also be able to build on top of iCKB, so users will be able to receive the interest paid out by both those protocols and Nervos DAO.
 
 ## Useful Resources
 
