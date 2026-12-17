@@ -17,7 +17,7 @@ The rest of this page is the protocol specification: the [problem](#problem), th
 
 ## Problem
 
-The Nervos DAO is a core smart contract of Nervos Layer 1 (L1). A CKB holder can lock their CKB in the Nervos DAO in exchange for a receipt of that specific deposit. Every 180 epochs (about 30 days) the depositor can exchange the receipt to unlock the deposit plus accrued interest. Until then, the CKB is locked and illiquid.
+The Nervos DAO is a core smart contract of Nervos Layer 1 (L1). A CKB holder can lock their CKB in the Nervos DAO in exchange for a receipt of that specific deposit. Every 180 epochs (about 30 days) the depositor can exchange the receipt to unlock the deposit plus accrued compensation. Until then, the CKB is locked and illiquid.
 
 ## Untapped Potential
 
@@ -49,7 +49,7 @@ As a [water mill](https://tenor.com/view/water-wheel-mill-gif-19806697) has many
 In the same way, the protocol can have many distinct deposits, each of them constantly moving at different stages of maturity:
 
 - **Collected:** users deposit CKB and receive iCKB.
-- **Maintained:** deposits accrue interest in the Nervos DAO.
+- **Maintained:** deposits accrue compensation in the Nervos DAO.
 - **Released:** a user who wants CKB for iCKB can request withdrawal from any deposit. The deposits whose 180-epoch cycle ends soonest return CKB soonest.
 
 The design keeps iCKB as simple, robust and neutral as possible. The protocol lives completely on Nervos Layer 1. It wraps Nervos DAO transactions: a protocol receipt first tracks a deposit. Later the receipt is converted into its equivalent amount of iCKB.
@@ -58,7 +58,7 @@ The design keeps iCKB as simple, robust and neutral as possible. The protocol li
 
 ## iCKB/CKB Exchange Rate Idea
 
-The iCKB mechanism for wrapping interest is similar to the [cTokens of Compound](https://docs.compound.xyz/v2/ctokens/). The CKB to iCKB exchange rate is determined by the Nervos DAO accumulated rate recorded in each block header. At the genesis block `1 CKB` is equal to `1 iCKB`. As time passes `1 CKB` is slowly worth less than `1 iCKB` at a rate that matches the issuance from the Nervos DAO. This is because iCKB is gaining value. An easier way to understand this is to think of:
+The iCKB mechanism for wrapping compensation is similar to the [cTokens of Compound](https://docs.compound.xyz/v2/ctokens/). The CKB to iCKB exchange rate is determined by the Nervos DAO accumulated rate recorded in each block header. At the genesis block `1 CKB` is equal to `1 iCKB`. As time passes `1 CKB` is slowly worth less than `1 iCKB` at a rate that matches the issuance from the Nervos DAO. This is because iCKB is gaining value. An easier way to understand this is to think of:
 
 - CKB as inflationary
 - iCKB as non-inflationary
@@ -91,7 +91,7 @@ The only deposits left would be at least as big as the capital of the attacker. 
 
 The standard deposit size could be defined in CKB or in iCKB:
 
-- In CKB, deposits made at different times would have different iCKB values because of Nervos DAO interest, so they would not be interchangeable.
+- In CKB, deposits made at different times would have different iCKB values because of Nervos DAO compensation, so they would not be interchangeable.
 - In iCKB, all standard deposits made at the same block have the same size in both units. Over time the size stays fixed in iCKB and grows slowly in CKB.
 
 The **standard deposit size** is `100,000 iCKB`.
@@ -218,7 +218,7 @@ Outputs:
 
 ## Deposit Phase 2
 
-A receipt accrues interest and can be used to withdraw, but it is neither liquid nor transferable.
+A receipt accrues compensation and can be used to withdraw, but it is neither liquid nor transferable.
 
 The second phase of the deposit transforms a receipt into its equivalent amount of iCKB tokens, which in turn is both liquid and transferable. This conversion is now possible because the deposit block header is available.
 
@@ -280,7 +280,7 @@ Outputs:
 In the Nervos DAO, time is slotted in batches of 180 epochs that start at the deposit. Withdrawal takes two steps:
 
 1. In the first transaction the user requests the withdrawal.
-2. In the second transaction the user withdraws the deposit plus interest. This must be after the end of the 180-epoch batch in which the first transaction happened.
+2. In the second transaction the user withdraws the deposit plus compensation. This must be after the end of the 180-epoch batch in which the first transaction happened.
 
 As the [Calculation section of the Nervos DAO RFC](https://github.com/nervosnetwork/rfcs/blob/master/rfcs/0023-dao-deposit-withdraw/0023-dao-deposit-withdraw.md#calculation) shows, the withdrawn CKB amount depends on the deposit block and on the withdrawal request block.
 
