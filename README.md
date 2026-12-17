@@ -8,7 +8,7 @@ iCKB is CKB deposited in the Nervos DAO, as a token you can hold, send and trade
 - **CKB to iCKB:** each iCKB is worth more than 1 CKB, so you get fewer iCKB than the CKB you convert. They are worth the same, minus the fee.
 - **iCKB to CKB:** you don't wait for a deposit of your own. You take the CKB of a pool deposit that is ending its cycle, or you trade with someone who holds CKB, using a [limit order](#limit-order-script).
 - **Compensation in the rate:** your amount of iCKB stays the same, while each iCKB is worth a little more CKB every day.
-- **Time and fees:** the app shows how long a conversion takes and what it costs before you request.
+- **Time and fee:** [NervDAO](https://nervdao.com/#ickb) and the [iCKB DApp](https://ickb.org) show how long a conversion takes and its fee before you request it.
 
 ```mermaid
 %%{init: {"themeVariables": {"xyChart": {"plotColorPalette": "#3b82f6"}}}}%%
@@ -23,7 +23,7 @@ Data from `ickb.worthCurve("mainnet")` in `@ickb/sdk` 9003.0.0, run on 2026-12-1
 
 The rules are programs on Nervos L1 that [nobody can change](#non-upgradable-deployment), not even their author. They have been [audited](#audit).
 
-For a spoken introduction, Jordan Mack explains iCKB in less than 7 minutes on [Hashing it Out](https://www.youtube.com/watch?v=CcFFuenup38&t=781s). To convert, use [NervDAO](https://nervdao.com/#ickb) or the [iCKB DApp](https://ickb.org).
+For a spoken introduction, Jordan Mack explains iCKB in less than 7 minutes on [Hashing it Out](https://www.youtube.com/watch?v=CcFFuenup38&t=781s).
 
 The rest of this page is the protocol specification: the [problem](#problem), the [solution](#enter-ickb), the [protocol](#ickbckb-exchange-rate-idea), its [limit orders](#limit-order-script), the [audit](#audit) and the [deployment](#non-upgradable-deployment).
 
