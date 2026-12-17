@@ -281,9 +281,9 @@ These scripts assume user locks that sign the whole transaction. Locks that dele
 
 An attacker could do the following:
 
-- The attacker includes all other cells locked with the delegated user signature in a second OTX.
+- The attacker puts all other cells locked with the delegated user signature in a second OTX.
 - The attacker packs this second OTX together with the first OTX in the same transaction.
-- These second cells unlock through delegated signature validation.
+- These second cells unlock by delegated signature validation.
 - The attacker gains control of this second group of cells.
 
 So these scripts also let one cell control another, but they fix the pair when it is minted:
@@ -693,7 +693,7 @@ Additionally, the protocol uses the following dependency group:
 
 ### Mainnet Deployment
 
-The [code cells](https://explorer.nervos.org/transaction/0xd7309191381f5a8a2904b8a79958a9be2752dbba6871fa193dab6aeb29dc8f44) of the three scripts are outputs 0 to 2 of one transaction. Every script below, iCKB xUDT included, is used through the dep group at `tx_hash` `0x621a6f38de3b9f453016780edac3b26bfcbfa3e2ecb47c2da275471a5d3ed165` index `0x0`, with `dep_type` `depGroup`.
+The [code cells](https://explorer.nervos.org/transaction/0xd7309191381f5a8a2904b8a79958a9be2752dbba6871fa193dab6aeb29dc8f44) of the three scripts are outputs 0 to 2 of one transaction. Every script below, iCKB xUDT included, is loaded from the dep group at `tx_hash` `0x621a6f38de3b9f453016780edac3b26bfcbfa3e2ecb47c2da275471a5d3ed165` index `0x0`, with `dep_type` `depGroup`.
 
 | script | `code_hash`, `hash_type` `data1` |
 | --- | --- |
@@ -716,7 +716,7 @@ The [code cells](https://explorer.nervos.org/transaction/0xd7309191381f5a8a2904b
 
 ### Testnet Deployment
 
-The [code cells](https://testnet.explorer.nervos.org/transaction/0x9ac989b3355764f76cdce02c69dedb819fdfbcbda49a7db1a2c9facdfdb9a7fe) of the three scripts are outputs 0 to 2 of one transaction. Every script below, iCKB xUDT included, is used through the dep group at `tx_hash` `0xf7ece4fb33d8378344cab11fcd6a4c6f382fd4207ac921cf5821f30712dcd311` index `0x0`, with `dep_type` `depGroup`.
+The [code cells](https://testnet.explorer.nervos.org/transaction/0x9ac989b3355764f76cdce02c69dedb819fdfbcbda49a7db1a2c9facdfdb9a7fe) of the three scripts are outputs 0 to 2 of one transaction. Every script below, iCKB xUDT included, is loaded from the dep group at `tx_hash` `0xf7ece4fb33d8378344cab11fcd6a4c6f382fd4207ac921cf5821f30712dcd311` index `0x0`, with `dep_type` `depGroup`.
 
 | script | `code_hash`, `hash_type` `data1` |
 | --- | --- |
