@@ -9,10 +9,7 @@ iCKB turns CKB deposited in the Nervos DAO into a token you can hold, send and t
 - **iCKB to CKB:** you don't wait for a deposit of your own. You take the CKB of a pool deposit that is ending its cycle, or you trade with someone who holds CKB.
 - **Compensation in the rate:** your amount of iCKB stays the same, while each iCKB is worth a little more CKB every day.
 - **Time and fee:** [NervDAO](https://nervdao.com/#ickb) and the [iCKB DApp](https://ickb.org) show how long a conversion takes and its fee before you request it.
-
-Nobody can change the programs that run iCKB, [not even their author](#non-upgradable-deployment). They have been [audited several times](#audit).
-
-For a spoken introduction, Jordan Mack explains iCKB in less than 7 minutes on [Hashing it Out](https://www.youtube.com/watch?v=CcFFuenup38&t=781s).
+- **Audited:** the programs that run iCKB have been [audited several times](#audit). Nobody can change them, [not even their author](#non-upgradable-deployment).
 
 ```mermaid
 %%{init: {"themeVariables": {"xyChart": {"plotColorPalette": "#3b82f6"}}}}%%
@@ -736,6 +733,7 @@ The [code cells](https://testnet.explorer.nervos.org/transaction/0x9ac989b335576
 
 ## Useful Resources
 
+- [Hashing it Out introduction to iCKB](https://www.youtube.com/watch?v=CcFFuenup38&t=781s)
 - [iCKB Thread on Telegram](https://t.me/NervosNation/307406)
 - [\[AMA\] Everything iCKB on Nervos Talk](https://talk.nervos.org/t/ama-everything-ickb/7871)
 - [Thread for iCKB development on Discord](https://discord.com/channels/657799690070523914/980237827122032730)
