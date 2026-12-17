@@ -738,9 +738,9 @@ This is still a client-side heuristic for immutable deployed behavior, not an on
 
 ## Audit
 
-This whitepaper and the [iCKB Scripts code](https://github.com/ickb/contracts/tree/master/scripts) have been reviewed internally by developers experienced in Nervos L1. [Scalebit](https://scalebit.xyz/reports/20240911-ICKB-Final-Audit-Report.pdf) audited the scripts externally.
+[Scalebit](https://scalebit.xyz/reports/20240911-ICKB-Final-Audit-Report.pdf) audited the scripts in September 2024 and reported three issues: two informational and one minor. Developers experienced in Nervos L1 also reviewed this whitepaper and the [iCKB Scripts code](https://github.com/ickb/contracts/tree/master/scripts).
 
-A later executable review of the deployed release binaries, begun on 2026-05-01 and updated as the protocol tests evolve, is available in the iCKB contracts repository as [`ICKB-Audit-Report.md`](https://github.com/ickb/contracts/blob/master/ICKB-Audit-Report.md). That review covers `iCKB Logic`, `Owned Owner`, `Limit Order` and the shared `utils` crate.
+A later [security review](https://github.com/ickb/contracts/blob/master/ICKB-Audit-Report.md) tests the binaries deployed on chain. It began on 2026-05-01 and grows with the protocol tests. It covers `iCKB Logic`, `Owned Owner`, `Limit Order` and the shared `utils` crate. One known issue stays open: the [confusion attack on limit orders](#confusion-attack-on-limit-order).
 
 ## Non-Upgradable Deployment
 
