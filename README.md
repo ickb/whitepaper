@@ -25,8 +25,6 @@ Nobody can change the programs that run iCKB, [not even their author](#non-upgra
 
 For a spoken introduction, Jordan Mack explains iCKB in less than 7 minutes on [Hashing it Out](https://www.youtube.com/watch?v=CcFFuenup38&t=781s).
 
-The rest of this page is the protocol specification, starting from the [problem](#problem).
-
 ## Problem
 
 The Nervos DAO is a core program of Nervos Layer 1 (L1). A CKB holder locks CKB in a deposit that earns compensation. A deposit can only be unlocked at the end of a cycle of 180 epochs (about 30 days). Until then, that CKB cannot be spent or moved.
