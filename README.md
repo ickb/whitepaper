@@ -153,15 +153,12 @@ On the other side, deposits smaller than the standard deposit size are intrinsic
 
 Taking these incentives into consideration, at least 90% of the deposit amount is always converted. The best strategy for a depositor is to split their CKB into standard deposits.
 
-Since having a separate receipt per deposit cell would be capital inefficient, the protocol allows multiple deposits to be accounted for with a single receipt. A receipt accounts for a group of same-size deposits: it holds the unoccupied capacity of one deposit and the number of deposits. A transaction output can hold many receipt cells, even more than one for the same deposit size.
-
-The [deployed Nervos DAO script limits a transaction to `64` output cells](https://github.com/nervosnetwork/ckb-system-scripts/blob/814eb82c44f560dbdad2be97eb85464062920237/c/dao.c#L38-L41).
+Since having a separate receipt per deposit cell would be capital inefficient, the protocol allows multiple deposits to be accounted for with a single receipt. A receipt accounts for a group of same-size deposits: it holds the unoccupied capacity of one deposit and the number of deposits. The outputs of a transaction can hold many receipt cells, even more than one for the same deposit size.
 
 In the data of a receipt cell:
 
-- The first `4 bytes` store how many deposits with this unoccupied capacity the receipt tracks in the transaction output.
+- The first `4 bytes` store how many deposits with this unoccupied capacity the receipt tracks in the transaction outputs.
 - The next `8 bytes` store the unoccupied capacity of one deposit, its capacity minus its occupied capacity: the actual `deposit_amount`. Several receipts may track different groups of deposits with the same unoccupied capacity.
-
 
 Summing up, in the first deposit phase, these rules must be followed:
 
@@ -298,7 +295,6 @@ An additional current CKB constraint is that Nervos DAO deposit cells and phase 
 Summing up, when withdrawing, these rules must be followed:
 
 - The iCKB value of receipts is calculated as in [Deposit Phase 2](#deposit-phase-2). The iCKB value of deposits is calculated as
-
 
 ```pseudocode
 deposit_iCKB_value(capacity, occupied_capacity, AR_m) {
@@ -528,7 +524,6 @@ Validation rules:
 - Only the `MintOrderData` variant of `OrderData` is allowed for a newly minted order.
 - `padding` must be all zeros.
 - Minted order output `index` plus `MintOrderData.master_distance` must be equal to its master cell output `index`.
-
 - `ckb_min_match_log` valid values are from 0 to 64, inclusive.
 - Additional cell data is not allowed in order cells.
 
@@ -810,7 +805,6 @@ The [code cells](https://testnet.explorer.nervos.org/transaction/0x9ac989b335576
 - [iCKB Scripts code](https://github.com/ickb/contracts/tree/master/scripts)
 - [Scalebit Audit](https://scalebit.xyz/reports/20240911-ICKB-Final-Audit-Report.pdf)
 - [Initial proposal on Nervos Talk](https://talk.nervos.org/t/looking-for-feedback-ickb-a-tokenization-of-nervosdao-deposits/6772)
-
 
 ## License
 
