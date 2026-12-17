@@ -2,7 +2,7 @@
 
 ## How iCKB Works
 
-iCKB is CKB deposited in the Nervos DAO, as a token you can hold, send and trade. It keeps earning Nervos DAO compensation the whole time.
+iCKB turns CKB deposited in the Nervos DAO into a token you can hold, send and trade, while it keeps earning Nervos DAO compensation:
 
 - **A shared pool:** a Nervos DAO deposit of your own can only leave at the end of a cycle of about 30 days. iCKB puts all deposits into one pool, where they end their cycles on different days.
 - **CKB to iCKB:** each iCKB is worth more than 1 CKB, so you get fewer iCKB than the CKB you convert. They are worth the same, minus the fee.
@@ -13,7 +13,7 @@ iCKB is CKB deposited in the Nervos DAO, as a token you can hold, send and trade
 ```mermaid
 %%{init: {"themeVariables": {"xyChart": {"plotColorPalette": "#3b82f6"}}}}%%
 xychart-beta
-    title "What 1 iCKB is worth in CKB, projected after 2026"
+    title "What 1 iCKB is worth in CKB"
     x-axis "Year" 2019.87 --> 2030.00
     y-axis "CKB" 1 --> 1.3
     line [1.0000, 1.0114, 1.0224, 1.0330, 1.0433, 1.0533, 1.0630, 1.0724, 1.0816, 1.0906, 1.0993, 1.1078, 1.1161, 1.1243, 1.1322, 1.1400, 1.1478, 1.1554, 1.1630, 1.1705, 1.1780, 1.1853, 1.1926, 1.1999, 1.2070, 1.2141, 1.2211, 1.2281, 1.2350, 1.2419, 1.2487, 1.2555, 1.2623, 1.2691, 1.2758, 1.2825]
