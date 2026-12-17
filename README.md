@@ -13,15 +13,13 @@ The rules are programs on Nervos L1 that [nobody can change](#non-upgradable-dep
 
 For a spoken introduction, Jordan Mack explains iCKB in less than 7 minutes on [Hashing it Out](https://www.youtube.com/watch?v=CcFFuenup38&t=781s). To convert, use [NervDAO](https://nervdao.com/#ickb) or the [iCKB DApp](https://ickb.org).
 
-The rest of this page is the protocol specification: the [problem](#problem), the [solution](#solution), the [protocol](#diving-into-the-protocol), its [limit orders](#limit-order-script), the [audit](#audit) and the [deployment](#non-upgradable-deployment).
+The rest of this page is the protocol specification: the [problem](#problem), the [solution](#enter-ickb), the [protocol](#ickbckb-exchange-rate-idea), its [limit orders](#limit-order-script), the [audit](#audit) and the [deployment](#non-upgradable-deployment).
 
 ## Problem
 
-### Nervos DAO Illiquidity
-
 The Nervos DAO is possibly the most important smart-contract of Nervos Layer 1 (L1). A CKB holder can lock their CKB in the Nervos DAO in exchange for a receipt of that specific deposit. Every 180 epochs (~30 days) the depositor has the option of exchanging their receipt to unlock their initial deposit plus accrued interest. This creates an illiquidity for the depositor while the CKB is locked.
 
-### Untapped Potential
+## Untapped Potential
 
 A liquid form of Nervos DAO deposits opens uses that locked CKB cannot serve:
 
@@ -31,9 +29,7 @@ A liquid form of Nervos DAO deposits opens uses that locked CKB cannot serve:
 
 It also lifts the main cost of the Nervos DAO: holders keep their CKB liquid while it stays protected from secondary issuance.
 
-## Solution
-
-### Enter iCKB
+## Enter iCKB
 
 The **inflation-protected CKB** (iCKB) is a Nervos L1 [xUDT token](https://github.com/nervosnetwork/rfcs/blob/master/rfcs/0052-extensible-udt/0052-extensible-udt.md) responsible for protecting users against [Nervos secondary issuance inflation](https://www.nervos.org/knowledge-base/understanding_nervos_ckb_issuance_model#secondary_issuance) like Nervos DAO, while at the same time being a liquid asset. In this whitepaper, the **inflation-protected CKB** will be referred to as iCKB.
 
@@ -43,8 +39,6 @@ This protocol aims to solve two problems with Nervos DAO:
 
 - CKB locked in the Nervos DAO remains liquid as iCKB can truly be used as a normal currency.
 - iCKB can be converted back to CKB at any time, using the pool's soonest-maturing deposits instead of waiting for the user's own deposit to mature.
-
-### Water Mill Analogy
 
 As a [water mill](https://tenor.com/view/water-wheel-mill-gif-19806697) has many distinct buckets, each at different wheel positions, in which the water is:
 
@@ -58,15 +52,13 @@ In the same way, the protocol can have many distinct deposits, each of them cons
 - **Maintained**: Deposits accrue interest in the Nervos DAO.
 - **Released**: If a user wants to exchange iCKB for CKB, they can use any deposit that is at maturity.
 
-## Diving Into The Protocol
-
-### On-Chain, Trust-Less and Decentralized
-
 This protocol defines a solid way to exchange between CKB and iCKB. The design aims to make iCKB as simple, robust and neutral as possible, making it capable of meeting the current and future needs of Nervos users.
 
 This protocol lives completely on Nervos Layer 1. It works by wrapping Nervos DAO transactions: a deposit is first tracked by its protocol receipt and later it is converted into its equivalent amount of iCKB.
 
-### iCKB/CKB Exchange Rate Idea
+<a id="diving-into-the-protocol"></a>
+
+## iCKB/CKB Exchange Rate Idea
 
 The iCKB mechanism for wrapping interest is similar to [Compound's cTokens](https://docs.compound.xyz/v2/ctokens/). The CKB to iCKB exchange rate is determined by block number. At the genesis block `1 CKB` is equal to `1 iCKB`. As time passes `1 CKB` is slowly worth less than `1 iCKB` at a rate that matches the issuance from the Nervos DAO. This is because iCKB is gaining value. An easier way to understand this is to think of:
 
@@ -84,7 +76,7 @@ The inflation rate of CKB is well defined by the [Nervos DAO compensation rate](
 
 Therefore, the iCKB/CKB exchange rate will always be precise as determined by the formula and the current block. The only risk to this deterministic peg would be a smart contract exploit to the deposit pool or minting contract. These kinds of attack vectors are greatly mitigated by external audits.
 
-### Standard Deposit
+## Standard Deposit
 
 As bricks can be used to build houses of any size, it seems natural to establish a reasonably small standard deposit size that can be used to construct deposits of any size.
 
@@ -108,7 +100,7 @@ Back to the standard deposit definition, its size could be defined in CKB terms 
 
 Let's define the **standard deposit size** as `100,000 iCKB`.
 
-### iCKB/CKB Exchange Rate Calculation
+## iCKB/CKB Exchange Rate Calculation
 
 Excluding deposit cell occupied capacity, per definition `100,000 iCKB` are equal to `100,000 CKB` staked in Nervos DAO at the genesis block, let's calculate what this means.
 
@@ -137,7 +129,7 @@ Conversely, by plugging block `m` as deposit block and block `0` as withdrawal b
 
 This shows that the iCKB/CKB exchange rate only depends on a few constants and the accumulated rate, defined in the deposit's block header. The `82 CKB` of occupied capacity is never converted to iCKB: whoever withdraws the deposit receives it on top of the exchange rate.
 
-### Deposit
+## Deposit
 
 In Nervos DAO, a deposit is a single transaction in which a CKB holder locks their CKB in exchange for a Nervos DAO receipt of that **specific deposit**.
 
@@ -150,7 +142,7 @@ Thus the protocol is forced to split a deposit into two phases:
 1. In the first phase, the CKB holder locks their CKB in exchange for a protocol receipt of the **specific amount deposited**.
 2. In the second phase, the deposit's header block is available, so the protocol receipt can be transformed into iCKB tokens.
 
-### Deposit Phase 1
+## Deposit Phase 1
 
 In this first phase the protocol:
 
@@ -227,7 +219,7 @@ Outputs:
         Lock: A lock that identifies the user
 ```
 
-### Deposit Phase 2
+## Deposit Phase 2
 
 A receipt accrues interest and it can be used to withdraw, but it's not liquid nor transferable.
 
@@ -286,7 +278,7 @@ Outputs:
         Lock: A lock that identifies the user
 ```
 
-### Withdrawal
+## Withdrawal
 
 In Nervos DAO, time is slotted in batches of 180 epochs depending on the initial deposit timing, and withdrawal is split into two steps:
 
@@ -308,21 +300,9 @@ An additional current CKB constraint is that Nervos DAO deposit cells and phase 
 
 Summing up, when withdrawing, these rules must be followed:
 
-- The iCKB value of receipts and deposits is calculated as
+- The iCKB value of receipts is calculated as in [Deposit Phase 2](#deposit-phase-2), and the iCKB value of deposits as
 
 ```pseudocode
-iCKB_value(unoccupied_capacity, AR_m) {
-    let s = unoccupied_capacity * AR_0 / AR_m;
-    if s > standard_deposit_size {
-        s = s - (s - standard_deposit_size) / 10
-    }
-    return s;
-}
-
-receipt_iCKB_value(deposit_quantity, deposit_amount, AR_m) {
-    return deposit_quantity * iCKB_value(deposit_amount, AR_m);
-}
-
 deposit_iCKB_value(capacity, occupied_capacity, AR_m) {
     return iCKB_value(capacity - occupied_capacity, AR_m);
 }
@@ -334,48 +314,13 @@ deposit_iCKB_value(capacity, occupied_capacity, AR_m) {
 - HeaderDeps must include the hash of the header of the on-chain block containing the deposits for each deposit being used to withdraw and each receipt being directly cashed out.
 - CellDeps must contain the [iCKB Dep Group](#non-upgradable-deployment), which includes: iCKB Logic Script, Standard xUDT Script and Nervos DAO Script.
 
-**Example of withdrawal phase 1:**
+The [Owned Owner Script](#owned-owner-script) section shows an example of withdrawal phase 1.
 
-```yaml
-CellDeps:
-    - iCKB Dep Group cell
-    - ...
-HeaderDeps: 
-    - Deposit Block Header Hash
-    - ...
-Inputs:
-    - Nervos DAO deposit cell with iCKB Logic Script:
-        Data: 8 bytes filled with zeros
-        Type: Nervos DAO
-        Lock:
-            CodeHash: iCKB Logic Hash
-            HashType: Data1
-            Args: Empty
-    - Token:
-        Data: amount (16 bytes)
-        Type:
-            CodeHash: Standard xUDT Script
-            HashType: Data1
-            Args: [iCKB Logic Script Hash, 0x00000080]
-        Lock: A lock that identifies the user
-    - ...
-Outputs:
-    - Nervos DAO phase 1 withdrawal cell:
-        Data: Deposit cell's inclusion block number
-        Type: Nervos DAO
-        Lock: An empty-args lock, such as Owned Owner
-    - ...
-```
-
-### Multiple iCKB Actions in a TX
-
-It's possible to include multiple actions from different phases in one transaction.
-
-One transaction can include many actions from different iCKB phases. For example, a single transaction can consist of all the following actions:
+One transaction can mix actions from different iCKB phases, for example:
 
 1. Create some new iCKB Deposits and their Receipt.
 2. Transform another Receipt into the xUDT iCKB token.
-3. Using the xUDT iCKB token to withdraw from some iCKB Deposits.
+3. Use the xUDT iCKB token to withdraw from some iCKB Deposits.
 
 ## Ancillary Scripts
 
@@ -406,7 +351,7 @@ This is the reason why these scripts are instead designed around a similar but s
 - The controller cell has a lock that identifies the user.
 - Melting both cells in the same transaction is the only way to consume both cells.
 
-### Owned Owner Script
+## Owned Owner Script
 
 Since ordinary user locks cannot hold an iCKB withdrawal request, the Owned Owner Script was developed. This script pairs DAO withdrawal requests, including but not limited to iCKB-origin withdrawals, with owner cells. In a transaction there may be multiple owned cells and owner cells. This script's lifecycle consists of two transactions: Mint and Melt.
 
@@ -420,7 +365,7 @@ struct OwnedOwnerData {
 }
 ```
 
-#### Mint Owned Owner
+### Mint Owned Owner
 
 In the Mint transaction, the output contains:
 
@@ -472,7 +417,7 @@ Outputs:
     - ...
 ```
 
-#### Melt Owned Owner
+### Melt Owned Owner
 
 In the Melt transaction, the input contains both the owned cell and the owner cell, paired by the same distance rule. If one of the two is missing, the script fails validation.
 
@@ -506,7 +451,7 @@ Outputs:
     - ...
 ```
 
-### Limit Order Script
+## Limit Order Script
 
 Interacting directly with the iCKB protocol has some limitations:
 
@@ -566,7 +511,7 @@ union OrderData {
 }
 ```
 
-#### Mint Limit Order
+### Mint Limit Order
 
 In Mint transactions, the output contains:
 
@@ -614,7 +559,7 @@ Outputs:
         Lock: A lock that identifies the user
 ```
 
-#### Match Limit Order
+### Match Limit Order
 
 In Match transactions, the allowed input limit order `OrderData` variants are `MintOrderData` and `MatchOrderData`. The only allowed output variant is `MatchOrderData`.
 
@@ -664,7 +609,7 @@ Outputs:
             Args: Empty
 ```
 
-#### Melt Limit Order
+### Melt Limit Order
 
 In the Melt transaction, the input contains both the order cell and its master cell. If one of the two is missing, the script fails validation. Any limit `OrderData` variant is allowed as input.
 
@@ -701,11 +646,7 @@ Outputs:
     - ...
 ```
 
-### Multiple Limit Order Actions in a TX
-
-It's possible to include multiple actions from different phases in one transaction.
-
-One transaction can include many actions from different Limit Order phases. For example, a single transaction can consist of all the following actions:
+One transaction can mix actions from different Limit Order phases, for example:
 
 1. Mint many new Limit Orders.
 2. Match many existing Limit Orders.
@@ -731,12 +672,6 @@ The `30,000 iCKB` receipt share represents CKB the user has just added to the po
 The user targets slightly above `30,000 iCKB` because the receipt value depends on the deposit block header. Since withdrawals must balance exactly, the excess ends up in a small iCKB cell that can be burned in a separate xUDT-only transaction to reclaim its occupied capacity.
 
 This path is a last resort: the user must provide the CKB for the new deposit upfront and gets it back only when the second withdrawal completes, on top of extra transactions and fees.
-
-## Audit
-
-This whitepaper and the [iCKB Scripts code](https://github.com/ickb/contracts/tree/master/scripts) have been internally reviewed by individuals with deep experience in Nervos L1. The scripts have also been externally audited by [the Scalebit team](https://scalebit.xyz/reports/20240911-ICKB-Final-Audit-Report.pdf), an internationally recognized blockchain security team.
-
-A later executable review of the deployed release binaries, begun on 2026-05-01 and updated as the protocol's tests evolve, is available in the iCKB contracts repository as [`ICKB-Audit-Report.md`](https://github.com/ickb/contracts/blob/master/ICKB-Audit-Report.md). That review covers `iCKB Logic`, `Owned Owner`, `Limit Order`, and the shared `utils` crate.
 
 ## Unsigned Lock Witnesses Malleability
 
@@ -793,6 +728,12 @@ The iCKB stack's SDK (`@ickb/sdk`) applies the Directional LO Heuristic when it 
 The stack currently neither places nor handles Dual-Sided LOs: it does not match, estimate, display or melt them.
 
 This remains a best-effort client-side heuristic for immutable deployed behavior, not an on-chain proof that forged higher-progress descendants cannot exist. Consumers should use the resolved order groups from `@ickb/sdk` rather than hand-pairing order and master cells.
+
+## Audit
+
+This whitepaper and the [iCKB Scripts code](https://github.com/ickb/contracts/tree/master/scripts) have been internally reviewed by individuals with deep experience in Nervos L1. The scripts have also been externally audited by [the Scalebit team](https://scalebit.xyz/reports/20240911-ICKB-Final-Audit-Report.pdf), an internationally recognized blockchain security team.
+
+A later executable review of the deployed release binaries, begun on 2026-05-01 and updated as the protocol's tests evolve, is available in the iCKB contracts repository as [`ICKB-Audit-Report.md`](https://github.com/ickb/contracts/blob/master/ICKB-Audit-Report.md). That review covers `iCKB Logic`, `Owned Owner`, `Limit Order`, and the shared `utils` crate.
 
 ## Non-Upgradable Deployment
 
