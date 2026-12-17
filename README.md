@@ -33,7 +33,7 @@ It also lifts the main cost of the Nervos DAO: holders keep their CKB liquid whi
 
 The **inflation-protected CKB** (iCKB) is a Nervos L1 [xUDT token](https://github.com/nervosnetwork/rfcs/blob/master/rfcs/0052-extensible-udt/0052-extensible-udt.md) that protects holders from [Nervos secondary issuance inflation](https://www.nervos.org/knowledge-base/understanding_nervos_ckb_issuance_model#secondary_issuance) as the Nervos DAO does, while staying liquid.
 
-iCKB tokenizes Nervos DAO deposits, but the protocol owns all the CKB deposits and keeps them in one pool. So deposits and withdrawals are shared: anyone can withdraw from any pool deposit, not only their own.
+iCKB tokenizes Nervos DAO deposits: the protocol owns all the CKB deposits and keeps them in one pool. So deposits and withdrawals are shared: anyone can withdraw from any pool deposit, not only their own.
 
 This protocol aims to solve two problems with Nervos DAO:
 
@@ -462,6 +462,12 @@ The Limit Order Script abstracts over these limitations. It implements limit ord
 
 Today these are sUDT and xUDT without extension data. A UDT that stores data in the witness should not be used with the Limit Order Script. A transaction may hold multiple order cells. The lifecycle of this script has three kinds of transactions: Mint, Match and Melt.
 
+One transaction can mix actions from different Limit Order phases, for example:
+
+1. Mint many new Limit Orders.
+2. Match many existing Limit Orders.
+3. Melt many old Limit Orders.
+
 **Order data molecule encoding:**
 
 ```molecule
@@ -640,12 +646,6 @@ Inputs:
 Outputs:
     - ...
 ```
-
-One transaction can mix actions from different Limit Order phases, for example:
-
-1. Mint many new Limit Orders.
-2. Match many existing Limit Orders.
-3. Melt many old Limit Orders.
 
 ## Exit Under Low Liquidity
 
