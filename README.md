@@ -10,6 +10,10 @@ iCKB turns CKB deposited in the Nervos DAO into a token you can hold, send and t
 - **Compensation in the rate:** your amount of iCKB stays the same, while each iCKB is worth a little more CKB every day.
 - **Time and fee:** [NervDAO](https://nervdao.com/#ickb) and the [iCKB DApp](https://ickb.org) show how long a conversion takes and its fee before you request it.
 
+Nobody can change the programs that run iCKB, [not even their author](#non-upgradable-deployment). They have been [audited several times](#audit).
+
+For a spoken introduction, Jordan Mack explains iCKB in less than 7 minutes on [Hashing it Out](https://www.youtube.com/watch?v=CcFFuenup38&t=781s).
+
 ```mermaid
 %%{init: {"themeVariables": {"xyChart": {"plotColorPalette": "#3b82f6"}}}}%%
 xychart-beta
@@ -20,10 +24,6 @@ xychart-beta
 ```
 
 <!-- Chart data: `ickb.worthCurve("mainnet")` in `@ickb/sdk` 9003.0.0, run on 2026-12-17 and extended to the start of 2030. Up to that day it stays within 0.04% of the rate in block headers (block 21,285,638). -->
-
-Nobody can change the programs that run iCKB, [not even their author](#non-upgradable-deployment). They have been [audited several times](#audit).
-
-For a spoken introduction, Jordan Mack explains iCKB in less than 7 minutes on [Hashing it Out](https://www.youtube.com/watch?v=CcFFuenup38&t=781s).
 
 ## Problem
 
