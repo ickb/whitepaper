@@ -107,6 +107,7 @@ The `82 CKB` of occupied capacity is never converted to iCKB: whoever withdraws 
 ## Deposit
 
 An iCKB deposit takes two transactions. Minting the iCKB for a deposit needs the [`accumulated rate`](https://github.com/nervosnetwork/rfcs/blob/master/rfcs/0023-dao-deposit-withdraw/0023-dao-deposit-withdraw.md#calculation) in the block header of that deposit. Nervos L1 is [off-chain deterministic](https://web.archive.org/web/20210125144747/https://justjjy.com/Offchain-determinism), so [the current block header cannot be accessed while validating a transaction](https://github.com/nervosnetwork/ckb/blob/f93b498379173353b5804818b33227cc302ffd6a/script/src/syscalls/load_header.rs#L72).
+
 So the protocol splits a deposit into two phases:
 
 1. In the first phase, the CKB holder locks their CKB in exchange for a protocol receipt of the **specific amount deposited**.
@@ -120,6 +121,7 @@ This phase cannot read the header, so it cannot require the standard size. Inste
 - **Smaller deposits:** the `82 CKB` of occupied capacity is never converted, so it weighs more on a smaller deposit. The unoccupied capacity of a deposit is at least `1,000 CKB`, which keeps that loss under 10%.
 
 So the best strategy for a depositor is to split their CKB into standard deposits.
+
 Since having a separate receipt per deposit cell would be capital inefficient, the protocol allows multiple deposits to be accounted for with a single receipt. A receipt accounts for a group of same-size deposits: it holds the unoccupied capacity of one deposit and the number of deposits. The outputs of a transaction can hold many receipt cells, even more than one for the same deposit size.
 
 Summing up, in the first deposit phase, these rules must be followed:
@@ -232,12 +234,10 @@ Outputs:
 
 ## Withdrawal
 
-In the Nervos DAO, time is slotted in batches of 180 epochs that start at the deposit. Withdrawal takes two steps:
+In the Nervos DAO, time runs in cycles of 180 epochs that start at the deposit. Withdrawal takes two steps:
 
 1. In the first transaction the user requests the withdrawal.
-2. In the second transaction the user withdraws the deposit plus compensation. This must be after the end of the 180-epoch batch in which the first transaction happened.
-
-As the [Calculation section of the Nervos DAO RFC](https://github.com/nervosnetwork/rfcs/blob/master/rfcs/0023-dao-deposit-withdraw/0023-dao-deposit-withdraw.md#calculation) shows, the withdrawn CKB amount depends on the deposit block and on the withdrawal request block.
+2. In the second transaction the user withdraws the deposit plus compensation. This must be after the end of the 180-epoch cycle in which the first transaction happened.
 
 iCKB instead unwraps iCKB tokens into Nervos DAO withdrawal cells:
 
@@ -246,9 +246,9 @@ iCKB instead unwraps iCKB tokens into Nervos DAO withdrawal cells:
     - For that quantity, burns the exact corresponding amount of iCKB tokens, receipts or both.
 2. The second transaction is a Nervos DAO second withdrawal step.
 
-As seen in [iCKB/CKB Exchange Rate Calculation](#ickbckb-exchange-rate-calculation), for each deposit and receipt the equivalent amount of iCKB is well defined. The only difference is the incentive mechanism: requesting the withdrawal from an oversized deposit is incentivized by a 10% discount on the amount exceeding a standard deposit.
+Requesting the withdrawal from an oversized deposit earns the 10% discount on the amount exceeding a standard deposit.
 
-An additional current CKB constraint is that Nervos DAO deposit cells and phase 1 withdrawal cells must use lock scripts of the same serialized size. This is enforced at the node level by the [`DaoScriptSizeVerifier`](https://github.com/nervosnetwork/ckb/blob/2592ddf0502cd4adfe886db893cccc866db3c60f/verification/src/transaction_verifier.rs#L865-L982), which was added as a temporary mitigation for the Nervos DAO occupied-capacity vulnerability. The public [Meepo hardfork note](https://blog.cryptape.com/ckb-vm-changes-under-the-meepo-hardfork#heading-fix-nervos-dao-occupied-capacity-vulnerability) describes the same fix and credits [phroi](https://github.com/phroi) with identifying and reporting the issue. Since iCKB deposits use the empty-args `iCKB Logic` lock, the withdrawal request lock must also have empty args, so ordinary user locks cannot hold it. For this reason, [Owned Owner Script](#owned-owner-script) wraps a DAO withdrawal request together with a user-owned controller cell.
+A CKB node rule adds a constraint: a Nervos DAO deposit cell and its phase 1 withdrawal cell must use lock scripts of the same serialized size. The [`DaoScriptSizeVerifier`](https://github.com/nervosnetwork/ckb/blob/2592ddf0502cd4adfe886db893cccc866db3c60f/verification/src/transaction_verifier.rs#L865-L982) enforces it as a mitigation for the [Nervos DAO occupied-capacity vulnerability](https://blog.cryptape.com/ckb-vm-changes-under-the-meepo-hardfork#heading-fix-nervos-dao-occupied-capacity-vulnerability). iCKB deposits use the empty-args `iCKB Logic` lock, so the withdrawal request lock must also have empty args and ordinary user locks cannot hold it. For this reason, [Owned Owner Script](#owned-owner-script) wraps a DAO withdrawal request together with a user-owned controller cell.
 
 Summing up, when withdrawing, these rules must be followed:
 
@@ -268,11 +268,7 @@ deposit_iCKB_value(capacity, occupied_capacity, AR_m) {
 
 The [Owned Owner Script](#owned-owner-script) section shows an example of withdrawal phase 1.
 
-One transaction can mix actions from different iCKB phases, for example:
-
-1. Create some new iCKB Deposits and their Receipt.
-2. Transform another Receipt into the xUDT iCKB token.
-3. Use the xUDT iCKB token to withdraw from some iCKB Deposits.
+One transaction can mix deposits, receipt conversions and withdrawals.
 
 ## Ancillary Scripts
 
