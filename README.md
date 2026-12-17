@@ -695,47 +695,47 @@ Additionally, the protocol uses the following dependency group:
 
 The [code cells](https://explorer.nervos.org/transaction/0xd7309191381f5a8a2904b8a79958a9be2752dbba6871fa193dab6aeb29dc8f44) of the three scripts are outputs 0 to 2 of one transaction. Every script below, iCKB xUDT included, is used through the dep group at `tx_hash` `0x621a6f38de3b9f453016780edac3b26bfcbfa3e2ecb47c2da275471a5d3ed165` index `0x0`, with `dep_type` `depGroup`.
 
-| script | code_hash, hash_type data1 |
+| script | `code_hash`, `hash_type` `data1` |
 | --- | --- |
-| [iCKB Logic](https://explorer.nervos.org/script/0x2a8100ab5990fa055ab1b50891702e1e895c7bd1df6322cd725c1a6115873bd3/data1) | 0x2a8100ab5990fa055ab1b50891702e1e895c7bd1df6322cd725c1a6115873bd3 |
-| [Limit Order](https://explorer.nervos.org/script/0x49dfb6afee5cc8ac4225aeea8cb8928b150caf3cd92fea33750683c74b13254a/data1) | 0x49dfb6afee5cc8ac4225aeea8cb8928b150caf3cd92fea33750683c74b13254a |
-| [Owned Owner](https://explorer.nervos.org/script/0xacc79e07d107831feef4c70c9e683dac5644d5993b9cb106dca6e74baa381bd0/data1) | 0xacc79e07d107831feef4c70c9e683dac5644d5993b9cb106dca6e74baa381bd0 |
+| [iCKB Logic](https://explorer.nervos.org/script/0x2a8100ab5990fa055ab1b50891702e1e895c7bd1df6322cd725c1a6115873bd3/data1) | `0x2a8100ab5990fa055ab1b50891702e1e895c7bd1df6322cd725c1a6115873bd3` |
+| [Limit Order](https://explorer.nervos.org/script/0x49dfb6afee5cc8ac4225aeea8cb8928b150caf3cd92fea33750683c74b13254a/data1) | `0x49dfb6afee5cc8ac4225aeea8cb8928b150caf3cd92fea33750683c74b13254a` |
+| [Owned Owner](https://explorer.nervos.org/script/0xacc79e07d107831feef4c70c9e683dac5644d5993b9cb106dca6e74baa381bd0/data1) | `0xacc79e07d107831feef4c70c9e683dac5644d5993b9cb106dca6e74baa381bd0` |
 
 #### iCKB xUDT Mainnet
 
 | parameter | value |
 | --- | --- |
-| name | iCKB |
-| symbol | iCKB |
-| decimals | 8 |
-| metadata_tx_hash | 0x490cd47d7491b8dcb74f22bd7607b176bf7dbe13d4cc9c2d0f50dc7208082f6d |
-| script_hash | 0xd485c2271949c232e3f5d46128336c716f90bcbf3cb278696083689fbbcd407a |
-| code_hash | 0x50bd8d6680b8b9cf98b73f3c08faf8b2a21914311954118ad6609be6e78a1b95 |
-| hash_type | data1 |
-| args | 0xb73b6ab39d79390c6de90a09c96b290c331baf1798ed6f97aed02590929734e800000080 |
+| `name` | iCKB |
+| `symbol` | iCKB |
+| `decimals` | 8 |
+| `metadata_tx_hash` | `0x490cd47d7491b8dcb74f22bd7607b176bf7dbe13d4cc9c2d0f50dc7208082f6d` |
+| `script_hash` | `0xd485c2271949c232e3f5d46128336c716f90bcbf3cb278696083689fbbcd407a` |
+| `code_hash` | `0x50bd8d6680b8b9cf98b73f3c08faf8b2a21914311954118ad6609be6e78a1b95` |
+| `hash_type` | data1 |
+| `args` | `0xb73b6ab39d79390c6de90a09c96b290c331baf1798ed6f97aed02590929734e800000080` |
 
 ### Testnet Deployment
 
 The [code cells](https://testnet.explorer.nervos.org/transaction/0x9ac989b3355764f76cdce02c69dedb819fdfbcbda49a7db1a2c9facdfdb9a7fe) of the three scripts are outputs 0 to 2 of one transaction. Every script below, iCKB xUDT included, is used through the dep group at `tx_hash` `0xf7ece4fb33d8378344cab11fcd6a4c6f382fd4207ac921cf5821f30712dcd311` index `0x0`, with `dep_type` `depGroup`.
 
-| script | code_hash, hash_type data1 |
+| script | `code_hash`, `hash_type` `data1` |
 | --- | --- |
-| [iCKB Logic](https://testnet.explorer.nervos.org/script/0x2a8100ab5990fa055ab1b50891702e1e895c7bd1df6322cd725c1a6115873bd3/data1) | 0x2a8100ab5990fa055ab1b50891702e1e895c7bd1df6322cd725c1a6115873bd3 |
-| [Limit Order](https://testnet.explorer.nervos.org/script/0x49dfb6afee5cc8ac4225aeea8cb8928b150caf3cd92fea33750683c74b13254a/data1) | 0x49dfb6afee5cc8ac4225aeea8cb8928b150caf3cd92fea33750683c74b13254a |
-| [Owned Owner](https://testnet.explorer.nervos.org/script/0xacc79e07d107831feef4c70c9e683dac5644d5993b9cb106dca6e74baa381bd0/data1) | 0xacc79e07d107831feef4c70c9e683dac5644d5993b9cb106dca6e74baa381bd0 |
+| [iCKB Logic](https://testnet.explorer.nervos.org/script/0x2a8100ab5990fa055ab1b50891702e1e895c7bd1df6322cd725c1a6115873bd3/data1) | `0x2a8100ab5990fa055ab1b50891702e1e895c7bd1df6322cd725c1a6115873bd3` |
+| [Limit Order](https://testnet.explorer.nervos.org/script/0x49dfb6afee5cc8ac4225aeea8cb8928b150caf3cd92fea33750683c74b13254a/data1) | `0x49dfb6afee5cc8ac4225aeea8cb8928b150caf3cd92fea33750683c74b13254a` |
+| [Owned Owner](https://testnet.explorer.nervos.org/script/0xacc79e07d107831feef4c70c9e683dac5644d5993b9cb106dca6e74baa381bd0/data1) | `0xacc79e07d107831feef4c70c9e683dac5644d5993b9cb106dca6e74baa381bd0` |
 
 #### iCKB xUDT Testnet
 
 | parameter | value |
 | --- | --- |
-| name | iCKB |
-| symbol | iCKB |
-| decimals | 8 |
-| metadata_tx_hash | 0x8b33577d05662003f206fb2886c32810866dca51821f0db31e3a05b06a7e3bf9 |
-| script_hash | 0xd485c2271949c232e3f5d46128336c716f90bcbf3cb278696083689fbbcd407a |
-| code_hash | 0x50bd8d6680b8b9cf98b73f3c08faf8b2a21914311954118ad6609be6e78a1b95 |
-| hash_type | data1 |
-| args | 0xb73b6ab39d79390c6de90a09c96b290c331baf1798ed6f97aed02590929734e800000080 |
+| `name` | iCKB |
+| `symbol` | iCKB |
+| `decimals` | 8 |
+| `metadata_tx_hash` | `0x8b33577d05662003f206fb2886c32810866dca51821f0db31e3a05b06a7e3bf9` |
+| `script_hash` | `0xd485c2271949c232e3f5d46128336c716f90bcbf3cb278696083689fbbcd407a` |
+| `code_hash` | `0x50bd8d6680b8b9cf98b73f3c08faf8b2a21914311954118ad6609be6e78a1b95` |
+| `hash_type` | data1 |
+| `args` | `0xb73b6ab39d79390c6de90a09c96b290c331baf1798ed6f97aed02590929734e800000080` |
 
 ## Useful Resources
 
