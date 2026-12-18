@@ -612,7 +612,7 @@ This path is a last resort: the user must provide the CKB for the new deposit up
 
 All the scripts of this whitepaper (iCKB Logic, Owned Owner and Limit Order) are the lock of one cell and the type of another. The cell that uses the script as lock does not rely on signature-based verification. So an attacker can change the witnesses in the same group (lock, input type and output type) after the user signs. [Credits to @XuJiandong for the discovery](https://github.com/ickb/whitepaper/issues/22).
 
-**Rule of thumb:** if a script in a transaction needs to store data in the witness and this data can be tampered with without making the transaction invalid, then this transaction must not use the scripts of this whitepaper.
+**Rule of thumb:** if a script in a transaction needs to store data in the witness and this data can be tampered with without making the transaction invalid, then this transaction must not employ the scripts presented in the current whitepaper.
 
 This witness malleability does not affect the current iCKB use cases, because no freely tamperable data is ever stored in witnesses.
 
@@ -653,7 +653,7 @@ The scripts had three reviews:
 - **External audit:** [Scalebit](https://scalebit.xyz/reports/20240911-ICKB-Final-Audit-Report.pdf) audited the scripts in September 2024 and reported three issues: two informational and one minor.
 - **Security review:** the iCKB team then tested the deployed binaries with fuzzing, an exhaustive search of small cases and a replay of past iCKB transactions on mainnet and testnet. [The report](https://github.com/ickb/contracts/blob/master/ICKB-Audit-Report.md) began on 2026-05-01 and grows with the protocol tests. It covers all the contract code.
 
-One known issue stays open: the [confusion attack on limit orders](#confusion-attack-on-limit-order).
+The one open issue that can strand funds is the [confusion attack on limit orders](#confusion-attack-on-limit-order). The reports list the other known limits, which only delay transactions.
 
 ## Non-Upgradable Deployment
 
