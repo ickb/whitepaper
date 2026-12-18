@@ -624,7 +624,7 @@ The most practical solution is to fetch the Mint transaction of the Limit Order 
 
 ### Directional LO Heuristic
 
-A Directional LO keeps its value for its whole life cycle and gains some only when whoever matches it makes a mistake. Its progress is not reversible. So if there are multiple LOs with the same Master cell, choose the LO with the **best progress**: [Implementation](#implementation) gives the exact checks.
+A Directional LO, one with a single ratio, keeps its value for its whole life cycle and gains some only when whoever matches it makes a mistake. Its progress is not reversible. So if there are multiple LOs with the same Master cell, choose the LO with the **best progress**: [Implementation](#implementation) gives the exact checks.
 
 **Counterintuitive property:** a 100% matched LO (with value equal to Mint) is preferred over a 0% matched LO (with possibly greater value, but very likely forged by an attacker).
 
@@ -640,6 +640,8 @@ The SDK of the iCKB stack (`@ickb/sdk`) applies the Directional LO Heuristic whe
    - CKB -> UDT: `progress = udt_value * ckb_to_udt.udt_multiplier`
    - UDT -> CKB: `progress = ckb_unoccupied * udt_to_ckb.ckb_multiplier`
 4. Choose the candidate with the best progress. Among equals, prefer the greater normalized value, then a newly minted LO over a non-mint LO. If candidates still tie, skip the group: never choose by indexer order.
+
+The SDK skips orders with both ratios.
 
 This is still a client-side heuristic for immutable deployed behavior, not an on-chain proof that forged higher-progress descendants cannot exist. Consumers should use the resolved order groups from `@ickb/sdk` instead of pairing order and master cells by hand.
 
