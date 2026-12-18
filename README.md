@@ -628,17 +628,6 @@ A Directional LO keeps its value for its whole life cycle and gains some only wh
 
 **Counterintuitive property:** a 100% matched LO (with value equal to Mint) is preferred over a 0% matched LO (with possibly greater value, but very likely forged by an attacker).
 
-### Dual-Sided LO Heuristic
-
-Dual-Sided LOs (those with two ratios) gain value when whoever matches them goes back and forth between the two assets. So they have no progress: any distribution of assets in the LO can change again.
-
-**Qualifications for Dual-Sided LO:**
-
-- LO has the same parameters as Mint LO
-- LO has at least the same value as Mint LO
-
-**Heuristic:** if there are multiple LOs with the same Master cell, choose the LO with the **best value**.
-
 ### Implementation
 
 The SDK of the iCKB stack (`@ickb/sdk`) applies the Directional LO Heuristic when it reads orders, grouping live orders by their Master cell:
@@ -651,8 +640,6 @@ The SDK of the iCKB stack (`@ickb/sdk`) applies the Directional LO Heuristic whe
    - CKB -> UDT: `progress = udt_value * ckb_to_udt.udt_multiplier`
    - UDT -> CKB: `progress = ckb_unoccupied * udt_to_ckb.ckb_multiplier`
 4. Choose the candidate with the best progress. Among equals, prefer the greater normalized value, then a newly minted LO over a non-mint LO. If candidates still tie, skip the group: never choose by indexer order.
-
-The stack neither places nor handles Dual-Sided LOs.
 
 This is still a client-side heuristic for immutable deployed behavior, not an on-chain proof that forged higher-progress descendants cannot exist. Consumers should use the resolved order groups from `@ickb/sdk` instead of pairing order and master cells by hand.
 
