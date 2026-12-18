@@ -26,7 +26,7 @@ The Nervos DAO is a core program of Nervos Layer 1 (L1). A CKB holder locks CKB 
 
 ## Untapped Potential
 
-A liquid form of Nervos DAO deposits opens uses that locked CKB cannot serve. L1, L2 and bridge applications can hold or accept it, so their users keep earning Nervos DAO compensation on top of what those applications pay. It also lifts the main cost of the Nervos DAO: holders can spend their CKB while it keeps earning compensation.
+A liquid form of Nervos DAO deposits opens uses that locked CKB cannot serve. L1, L2 and bridge applications can hold or accept it, so their users keep earning Nervos DAO compensation on top of what those applications pay. It also lifts the main cost of the Nervos DAO: holders can spend the value of their deposit, as iCKB, while it keeps earning compensation.
 
 ## Enter iCKB
 
@@ -649,7 +649,7 @@ The scripts had three reviews:
 
 - **Internal review:** developers experienced in Nervos L1 reviewed this whitepaper and the [iCKB Scripts code](https://github.com/ickb/contracts/tree/master/scripts) first.
 - **External audit:** [Scalebit](https://scalebit.xyz/reports/20240911-ICKB-Final-Audit-Report.pdf) audited the scripts in September 2024 and reported three issues: two informational and one minor.
-- **Security review:** the iCKB team then tested the deployed binaries with fuzzing, an exhaustive search of small cases and a replay of every iCKB transaction. [The report](https://github.com/ickb/contracts/blob/master/ICKB-Audit-Report.md) began on 2026-05-01 and grows with the protocol tests. It covers all the contract code.
+- **Security review:** the iCKB team then tested the deployed binaries with fuzzing, an exhaustive search of small cases and a replay of past iCKB transactions on mainnet and testnet. [The report](https://github.com/ickb/contracts/blob/master/ICKB-Audit-Report.md) began on 2026-05-01 and grows with the protocol tests. It covers all the contract code.
 
 One known issue stays open: the [confusion attack on limit orders](#confusion-attack-on-limit-order).
 
