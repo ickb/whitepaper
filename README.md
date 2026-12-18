@@ -729,6 +729,6 @@ The [code cells](https://testnet.explorer.nervos.org/transaction/0x9ac989b335576
 - [iCKB AMA on Reddit](https://old.reddit.com/r/NervosNetwork/comments/1erw6v8/ickb_ama/)
 - [Initial proposal on Nervos Talk](https://talk.nervos.org/t/looking-for-feedback-ickb-a-tokenization-of-nervosdao-deposits/6772)
 
-## License
+## Licensing
 
-This whitepaper is distributed under [MIT License](https://github.com/ickb/whitepaper/blob/master/LICENSE.txt).
+This whitepaper, crafted with care by [Phroi](https://phroi.com/), is freely available on [GitHub](https://github.com/ickb/whitepaper) and released under the [MIT License](LICENSE).
