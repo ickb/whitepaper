@@ -722,10 +722,11 @@ The [code cells](https://testnet.explorer.nervos.org/transaction/0x9ac989b335576
 - [Report a security issue](https://github.com/ickb/contracts/blob/master/SECURITY.md)
 - [Hashing it Out introduction to iCKB](https://www.youtube.com/watch?v=CcFFuenup38&t=781s)
 - [iCKB Thread on Telegram](https://t.me/NervosNation/307406)
+- [iCKB is now fully on CCC: new DApp, SDK and Bot](https://talk.nervos.org/t/11092)
+- [iCKB Contracts Revisited: Old Code, New Audit](https://talk.nervos.org/t/10225)
 - [\[AMA\] Everything iCKB on Nervos Talk](https://talk.nervos.org/t/ama-everything-ickb/7871)
 - [Thread for iCKB development on Discord](https://discord.com/channels/657799690070523914/980237827122032730)
 - [iCKB AMA on Reddit](https://old.reddit.com/r/NervosNetwork/comments/1erw6v8/ickb_ama/)
-- [iCKB journey into CoBuild on Nervos Talk](https://talk.nervos.org/t/ickb-journey-into-cobuild/7918)
 - [Initial proposal on Nervos Talk](https://talk.nervos.org/t/looking-for-feedback-ickb-a-tokenization-of-nervosdao-deposits/6772)
 
 ## License
