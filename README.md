@@ -68,8 +68,6 @@ The standard deposit size could be defined in CKB or in iCKB:
 
 The **standard deposit size** is `100,000 iCKB`.
 
-Bigger deposits pay 10% of the iCKB above that size. That 10% goes as a discount to whoever withdraws them, so the pool has a reason to empty them first.
-
 ## iCKB/CKB Exchange Rate Calculation
 
 By definition, excluding the occupied capacity of the deposit cell, `100,000 iCKB` equal `100,000 CKB` deposited in the Nervos DAO at the genesis block. The rate at any other block follows from the Nervos DAO formula.
