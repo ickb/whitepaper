@@ -1,4 +1,4 @@
-# ![iCKB](./logo.png)
+<h1 align="center"><img src="./logo.png" alt="iCKB"></h1>
 
 ## How iCKB Works
 
