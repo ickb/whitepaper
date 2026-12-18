@@ -718,6 +718,8 @@ The [code cells](https://testnet.explorer.nervos.org/transaction/0x9ac989b335576
 
 ## Useful Resources
 
+- [iCKB stack: the SDK, the bot and the iCKB DApp](https://github.com/ickb/stack)
+- [Report a security issue](https://github.com/ickb/contracts/blob/master/SECURITY.md)
 - [Hashing it Out introduction to iCKB](https://www.youtube.com/watch?v=CcFFuenup38&t=781s)
 - [iCKB Thread on Telegram](https://t.me/NervosNation/307406)
 - [\[AMA\] Everything iCKB on Nervos Talk](https://talk.nervos.org/t/ama-everything-ickb/7871)
