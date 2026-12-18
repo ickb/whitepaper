@@ -32,7 +32,7 @@ A liquid form of Nervos DAO deposits opens uses that locked CKB cannot serve. L1
 
 iCKB stands for **inflation-protected CKB**. Part of the CKB issued every year, the [secondary issuance](https://www.nervos.org/knowledge-base/understanding_nervos_ckb_issuance_model#secondary_issuance), dilutes every holder. Nervos DAO compensation offsets it for depositors. iCKB gives its holders the same protection in a Nervos L1 [xUDT token](https://github.com/nervosnetwork/rfcs/blob/master/rfcs/0052-extensible-udt/0052-extensible-udt.md) they can spend at any time.
 
-The protocol owns all the deposits and keeps them in one pool, so anyone can withdraw from any pool deposit. A [water mill](https://tenor.com/view/water-wheel-mill-gif-19806697) works the same way, with many buckets at different positions of the wheel. Each pool deposit is a bucket at one of three stages:
+The protocol owns all the deposits and keeps them in one pool, so anyone can withdraw from any pool deposit. A water mill works the same way, with many buckets at different positions of the wheel. Each pool deposit is a bucket at one of three stages:
 
 - **Entering:** users deposit CKB and receive iCKB.
 - **Earning:** deposits accrue compensation in the Nervos DAO.
