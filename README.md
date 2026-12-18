@@ -9,7 +9,7 @@ iCKB turns CKB deposited in the Nervos DAO into a token you can hold, send and t
 - **iCKB to CKB:** you don't wait for a deposit of your own. You take the CKB of a pool deposit that is ending its cycle, or you trade with someone who holds CKB.
 - **Compensation in the rate:** your amount of iCKB stays the same, while each iCKB is worth a little more CKB every day.
 - **Time and fee:** [NervDAO](https://nervdao.com/#ickb) and the [iCKB DApp](https://ickb.org) show how long a conversion takes and its fee before you request it.
-- **Audited:** the iCKB smart contracts have been [audited several times](#audit). Nobody can change them, [not even their author](#non-upgradable-deployment).
+- **Audited:** the iCKB smart contracts have been [reviewed three times, including an external audit](#audit). Nobody can change them, [not even their author](#non-upgradable-deployment).
 
 ```mermaid
 %%{init: {"themeVariables": {"xyChart": {"plotColorPalette": "#3b82f6"}}}}%%
